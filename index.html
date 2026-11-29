@@ -1,19 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<base target="_top">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <title>Carol Round T-Shirt Registration</title>
-<meta name="description" content="Register your name and T-shirt size for the Carol Round.">
+<meta name="description" content="Register your name and T-shirt size for the Carol Round. ₹250 per T-shirt, paid in advance.">
 <meta property="og:title" content="Carol Round T-Shirt Registration">
-<meta property="og:description" content="Register your name and T-shirt size for the Carol Round.">
+<meta property="og:description" content="Register your name and T-shirt size for the Carol Round. ₹250 per T-shirt, paid in advance.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234f46e5'/%3E%3Cpath fill='white' d='M8.2 5 4.5 7.1l1.7 3.1 1.3-.6V19h9V9.6l1.3.6 1.7-3.1L15.8 5c-.4 1.1-1.9 1.8-3.8 1.8S8.6 6.1 8.2 5Z'/%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #f4f5ff;
-    --card: rgba(255, 255, 255, 0.84);
+    --card: rgba(255, 255, 255, 0.86);
     --card-border: rgba(255, 255, 255, 0.9);
     --text: #15162e;
     --muted: #5f6283;
@@ -35,7 +34,7 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #0a0b18;
-      --card: rgba(21, 22, 42, 0.8);
+      --card: rgba(21, 22, 42, 0.82);
       --card-border: rgba(255, 255, 255, 0.08);
       --text: #eef0ff;
       --muted: #a2a5c9;
@@ -52,7 +51,7 @@
   }
   :root[data-theme="dark"] {
     --bg: #0a0b18;
-    --card: rgba(21, 22, 42, 0.8);
+    --card: rgba(21, 22, 42, 0.82);
     --card-border: rgba(255, 255, 255, 0.08);
     --text: #eef0ff;
     --muted: #a2a5c9;
@@ -83,7 +82,6 @@
     overflow-x: hidden;
   }
 
-  /* Floating background blobs */
   .bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
   .blob {
     position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%;
@@ -99,56 +97,76 @@
     100% { transform: translate(-4vmax, 7vmax) scale(0.95); }
   }
 
-  main { position: relative; z-index: 1; width: min(440px, 100%); }
+  main { position: relative; z-index: 1; width: min(460px, 100%); margin: 8px 0; }
 
   .card {
     background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: 28px;
-    padding: 30px 22px 24px;
+    padding: 28px 20px 22px;
     box-shadow: var(--shadow);
     -webkit-backdrop-filter: blur(20px) saturate(1.4);
     backdrop-filter: blur(20px) saturate(1.4);
   }
-  @media (min-width: 420px) { .card { padding: 36px 30px 28px; } }
+  @media (min-width: 420px) { .card { padding: 34px 28px 26px; } }
   .card[hidden] { display: none; }
 
-  /* Staggered entrance */
   .stagger > * { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   .card.leaving { animation: leave 0.28s ease-in forwards; }
   @keyframes leave { to { opacity: 0; transform: translateY(-10px) scale(0.98); } }
   .card.shake { animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
-  @keyframes shake {
-    20%, 60% { transform: translateX(-7px); }
-    40%, 80% { transform: translateX(7px); }
-  }
+  @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
 
   .hero {
-    width: 64px; height: 64px; border-radius: 20px; margin: 0 auto 16px;
-    display: grid; place-items: center;
+    width: 64px; height: 64px; border-radius: 20px; margin: 0 auto 14px;
+    display: grid; place-items: center; color: #fff;
     background: linear-gradient(135deg, var(--accent), var(--accent-2) 60%, var(--accent-3));
     box-shadow: 0 14px 30px -12px rgba(79, 70, 229, 0.7);
   }
   .hero svg { width: 34px; height: 34px; fill: #fff; animation: swing 3.2s ease-in-out infinite; transform-origin: 50% 10%; }
+  .hero.rupee { font-size: 32px; font-weight: 800; }
   @keyframes swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 
   h1, h2 { margin: 0; text-align: center; letter-spacing: -0.02em; }
   h1 { font-size: clamp(24px, 6.4vw, 28px); }
-  h2 { font-size: 24px; }
-  .sub { margin: 6px 0 24px; text-align: center; color: var(--muted); font-size: 15px; }
+  h2 { font-size: 26px; }
+  .sub { margin: 6px 0 4px; text-align: center; color: var(--muted); font-size: 15px; }
+  .price-tag {
+    display: table; margin: 10px auto 20px; padding: 5px 12px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; color: var(--accent-text);
+    background: var(--ring);
+  }
 
-  /* Name field with floating label */
-  .field { position: relative; margin-bottom: 22px; }
+  /* People */
+  .person { position: relative; padding-top: 4px; }
+  .person + .person { margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--line); }
+  .person.enter { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .person.removing { animation: drop 0.28s ease-in forwards; }
+  @keyframes drop { to { opacity: 0; transform: translateX(24px); } }
+  .person-head { display: none; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .multi .person-head { display: flex; }
+  .pnum { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-text); }
+  .rm {
+    width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--field);
+    color: var(--muted); cursor: pointer; display: grid; place-items: center; padding: 0;
+    -webkit-tap-highlight-color: transparent; transition: color 0.2s, border-color 0.2s, transform 0.15s;
+  }
+  .rm svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .rm:active { transform: scale(0.9); }
+  @media (hover: hover) { .rm:hover { color: var(--err); border-color: var(--err); } }
+  .person:first-child .rm { visibility: hidden; }
+
+  .field { position: relative; margin-bottom: 16px; }
   .field input {
-    width: 100%; height: 60px; padding: 22px 16px 8px;
+    width: 100%; height: 58px; padding: 22px 16px 8px;
     font: inherit; font-size: 17px; color: var(--text);
     background: var(--field); border: 1.5px solid var(--line); border-radius: 16px;
     outline: none; -webkit-appearance: none; appearance: none;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   .field label {
-    position: absolute; left: 17px; top: 19px; color: var(--muted); font-size: 17px;
+    position: absolute; left: 17px; top: 18px; color: var(--muted); font-size: 17px;
     pointer-events: none; transform-origin: left top;
     transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s;
   }
@@ -158,30 +176,26 @@
   .field.invalid input { border-color: var(--err); box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.14); }
 
   .err {
-    display: block; min-height: 0; max-height: 0; overflow: hidden;
+    display: block; max-height: 0; overflow: hidden; opacity: 0;
     color: var(--err); font-size: 13px; font-weight: 600;
-    transition: max-height 0.25s, margin 0.25s, opacity 0.25s; opacity: 0;
+    transition: max-height 0.25s, margin 0.25s, opacity 0.25s;
   }
   .invalid .err { max-height: 24px; margin-top: 6px; opacity: 1; }
 
-  /* Size picker */
-  fieldset { border: 0; margin: 0 0 24px; padding: 0; min-width: 0; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   legend { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 10px; padding: 0; letter-spacing: 0.02em; }
-  .sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .size { flex: 0 0 calc((100% - 30px) / 4); position: relative; }
+  .sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+  .size { flex: 0 0 calc((100% - 27px) / 4); position: relative; }
   .size input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
   .chip {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    height: 70px; border-radius: 16px; cursor: pointer; user-select: none; -webkit-user-select: none;
+    height: 66px; border-radius: 16px; cursor: pointer; user-select: none; -webkit-user-select: none;
     background: var(--field); border: 1.5px solid var(--line); color: var(--text);
     -webkit-tap-highlight-color: transparent;
     transition: transform 0.15s, border-color 0.2s, background-color 0.2s, box-shadow 0.25s, color 0.2s;
   }
-  .chip svg {
-    width: 26px; height: 26px; fill: currentColor; color: var(--muted);
-    transform: scale(var(--s, 1)); transition: color 0.2s;
-  }
-  .chip b { font-size: 15px; letter-spacing: 0.01em; }
+  .chip svg { width: 24px; height: 24px; fill: currentColor; color: var(--muted); transform: scale(var(--s, 1)); transition: color 0.2s; }
+  .chip b { font-size: 15px; }
   .chip:active { transform: scale(0.93); }
   @media (hover: hover) { .chip:hover { border-color: var(--accent); } }
   .size input:checked + .chip {
@@ -200,17 +214,40 @@
   }
   fieldset.invalid .chip { border-color: rgba(225, 29, 72, 0.55); }
 
+  .add-btn {
+    width: 100%; height: 52px; margin-top: 20px; border-radius: 16px; cursor: pointer;
+    border: 1.5px dashed var(--accent); background: transparent; color: var(--accent-text);
+    font: inherit; font-size: 15px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    -webkit-tap-highlight-color: transparent; transition: background-color 0.2s, transform 0.15s;
+  }
+  .add-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; transition: transform 0.25s; }
+  .add-btn:active { transform: scale(0.98); }
+  @media (hover: hover) { .add-btn:hover { background: var(--ring); } .add-btn:hover svg { transform: rotate(90deg); } }
+  .add-btn[hidden] { display: none; }
+
+  .total {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin: 18px 0 16px; padding: 14px 16px; border-radius: 16px;
+    background: var(--field); border: 1.5px solid var(--line);
+  }
+  .total span { color: var(--muted); font-size: 14px; font-weight: 600; }
+  .total b { font-size: 22px; letter-spacing: -0.01em; display: inline-block; }
+  .total b.bump { animation: bump 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  @keyframes bump { 50% { transform: scale(1.18); color: var(--accent-text); } }
+
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
-  /* Submit button */
+  /* Buttons */
   .btn {
-    position: relative; width: 100%; height: 58px; border: 0; border-radius: 18px; cursor: pointer;
+    position: relative; display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; height: 58px; border: 0; border-radius: 18px; cursor: pointer; text-decoration: none;
     font: inherit; font-size: 17px; font-weight: 700; color: #fff; letter-spacing: 0.01em;
     background: linear-gradient(100deg, var(--accent), var(--accent-2), var(--accent));
     background-size: 220% 100%;
     box-shadow: 0 16px 30px -14px rgba(79, 70, 229, 0.8);
     overflow: hidden; -webkit-tap-highlight-color: transparent;
-    transition: transform 0.15s, box-shadow 0.2s, background-position 0.6s;
+    transition: transform 0.15s, box-shadow 0.2s;
     animation: sheen 6s linear infinite;
   }
   @keyframes sheen { to { background-position: -220% 0; } }
@@ -228,29 +265,78 @@
   .btn.loading .lbl { opacity: 0; transform: translateY(-8px); }
   .btn.loading .spin { opacity: 1; transform: scale(1); animation: spin 0.75s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
+  .btn.ghost { background: transparent; color: var(--accent-text); box-shadow: none; animation: none; border: 1.5px solid var(--line); }
+  .btn.green {
+    background: linear-gradient(100deg, #059669, #10b981, #059669); background-size: 220% 100%;
+    box-shadow: 0 16px 30px -14px rgba(16, 185, 129, 0.8);
+  }
+  .btn + .btn { margin-top: 10px; }
+  .btn[hidden] { display: none; }
+  .link-btn {
+    display: block; margin: 14px auto 0; padding: 6px 10px; border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline;
+  }
 
-  .note { margin: 14px 0 0; text-align: center; font-size: 12.5px; color: var(--muted); }
+  /* Payment screen */
+  .amount {
+    margin: 4px 0 2px; text-align: center; font-size: 44px; font-weight: 800; letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .booking { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .pill {
+    display: inline-block; padding: 2px 10px; border-radius: 999px; margin-left: 4px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 800; letter-spacing: 0.03em;
+  }
+  .names { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .names li {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border-radius: 999px;
+    background: var(--field); border: 1.5px solid var(--line); font-size: 14px; font-weight: 600; max-width: 100%;
+  }
+  .names li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .names li b { padding: 1px 8px; border-radius: 999px; background: var(--ring); color: var(--accent-text); font-size: 12px; }
+  .gpay-icon { width: 22px; height: 22px; border-radius: 6px; background: #fff; display: grid; place-items: center; flex: none; }
+  .gpay-icon svg { width: 16px; height: 16px; }
 
-  /* Success card */
-  .done { text-align: center; padding-top: 36px; }
-  .check { width: 96px; height: 96px; margin: 0 auto 18px; display: block; }
+  details.qr { margin-top: 14px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--field); }
+  details.qr summary {
+    list-style: none; cursor: pointer; padding: 13px 16px; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: space-between; -webkit-tap-highlight-color: transparent;
+  }
+  details.qr summary::-webkit-details-marker { display: none; }
+  details.qr summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform 0.2s; }
+  details.qr[open] summary::after { transform: rotate(-135deg); }
+  .qr-body { padding: 0 16px 16px; text-align: center; }
+  .qr-box { display: inline-block; padding: 10px; background: #fff; border-radius: 14px; animation: rise 0.4s both; }
+  .qr-box img { display: block; width: 188px; height: 188px; image-rendering: pixelated; }
+  .qr-body p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+  .upi-row {
+    display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 10px 10px 14px;
+    border-radius: 14px; border: 1.5px solid var(--line); background: var(--field); text-align: left;
+  }
+  .upi-row div { flex: 1; min-width: 0; }
+  .upi-row small { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .upi-row code { display: block; font: 600 15px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .copy {
+    flex: none; height: 38px; padding: 0 14px; border-radius: 12px; border: 0; cursor: pointer;
+    background: var(--ring); color: var(--accent-text); font: inherit; font-size: 14px; font-weight: 700;
+    transition: transform 0.15s;
+  }
+  .copy:active { transform: scale(0.95); }
+  .hint { margin: 12px 2px 0; font-size: 13px; color: var(--muted); text-align: center; }
+  .divider { display: flex; align-items: center; gap: 10px; margin: 22px 0 16px; color: var(--muted); font-size: 13px; font-weight: 700; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .paid-box.nudge { animation: nudge 1s ease 2; border-radius: 18px; }
+  @keyframes nudge { 30% { box-shadow: 0 0 0 6px var(--ring); } }
+
+  /* Done */
+  .done { text-align: center; padding-top: 34px; }
+  .check { width: 96px; height: 96px; margin: 0 auto 18px; display: block; animation: bumpcheck 0.4s 0.8s ease both; }
   .check circle { fill: none; stroke: var(--ok); stroke-width: 5; stroke-dasharray: 289; stroke-dashoffset: 289; animation: draw 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards; }
   .check path { fill: none; stroke: var(--ok); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw 0.35s 0.5s cubic-bezier(0.65, 0, 0.45, 1) forwards; }
-  .check { animation: bump 0.4s 0.8s ease both; }
   @keyframes draw { to { stroke-dashoffset: 0; } }
-  @keyframes bump { 50% { transform: scale(1.08); } }
-  .done p { color: var(--muted); margin: 8px 0 26px; font-size: 16px; }
-  .pill {
-    display: inline-block; min-width: 46px; padding: 2px 12px; border-radius: 999px; margin-left: 4px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 800;
-  }
-  .btn.ghost {
-    background: transparent; color: var(--accent-text); box-shadow: none; animation: none;
-    border: 1.5px solid var(--line);
-  }
-  .btn.ghost:focus-visible { outline-color: var(--accent); }
+  @keyframes bumpcheck { 50% { transform: scale(1.08); } }
+  .done p { color: var(--muted); margin: 8px 0 18px; font-size: 16px; }
 
-  /* Toast */
   .toast {
     position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60;
     max-width: calc(100% - 32px); padding: 13px 18px; border-radius: 14px;
@@ -260,14 +346,10 @@
     transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1.2), opacity 0.3s;
   }
   .toast.show { transform: translate(-50%, 0); opacity: 1; }
-
   #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
-      transition-duration: 0.001ms !important;
-    }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
     .btn.loading .spin { animation: spin 1.2s linear infinite !important; }
   }
 </style>
@@ -280,50 +362,92 @@
   </svg>
 
   <main>
+    <!-- Step 1: who and which size -->
     <section class="card stagger" id="formCard" aria-labelledby="title">
       <div class="hero" style="--i:0"><svg aria-hidden="true"><use href="#tee"/></svg></div>
       <h1 id="title" style="--i:1">Carol Round T-Shirt</h1>
       <p class="sub" style="--i:2">Enter your name and choose your T-shirt size.</p>
+      <span class="price-tag" style="--i:2">₹250 per T-shirt, paid in advance</span>
 
       <form id="form" novalidate style="--i:3">
-        <div class="field" id="nameField">
-          <input id="name" name="name" type="text" placeholder=" " autocomplete="name" autocapitalize="words"
-                 maxlength="80" enterkeyhint="done" required aria-describedby="nameErr">
-          <label for="name">Full name</label>
-          <span class="err" id="nameErr" role="alert"></span>
-        </div>
+        <div id="people" class="people"></div>
 
-        <fieldset id="sizeField" aria-describedby="sizeErr">
-          <legend>T-shirt size</legend>
-          <div class="sizes">
-            <label class="size"><input type="radio" name="size" value="XS"><span class="chip" style="--s:.72"><svg aria-hidden="true"><use href="#tee"/></svg><b>XS</b></span></label>
-            <label class="size"><input type="radio" name="size" value="S"><span class="chip" style="--s:.8"><svg aria-hidden="true"><use href="#tee"/></svg><b>S</b></span></label>
-            <label class="size"><input type="radio" name="size" value="M"><span class="chip" style="--s:.88"><svg aria-hidden="true"><use href="#tee"/></svg><b>M</b></span></label>
-            <label class="size"><input type="radio" name="size" value="L"><span class="chip" style="--s:.96"><svg aria-hidden="true"><use href="#tee"/></svg><b>L</b></span></label>
-            <label class="size"><input type="radio" name="size" value="XL"><span class="chip" style="--s:1.04"><svg aria-hidden="true"><use href="#tee"/></svg><b>XL</b></span></label>
-            <label class="size"><input type="radio" name="size" value="XXL"><span class="chip" style="--s:1.12"><svg aria-hidden="true"><use href="#tee"/></svg><b>XXL</b></span></label>
-            <label class="size"><input type="radio" name="size" value="3XL"><span class="chip" style="--s:1.2"><svg aria-hidden="true"><use href="#tee"/></svg><b>3XL</b></span></label>
-          </div>
-          <span class="err" id="sizeErr" role="alert"></span>
-        </fieldset>
+        <button type="button" class="add-btn" id="addBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          Add another person
+        </button>
+
+        <div class="total" aria-live="polite">
+          <span id="countText">1 T-shirt</span>
+          <b id="totalText">₹250</b>
+        </div>
 
         <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <button class="btn" id="submitBtn" type="submit">
-          <span class="lbl">Register <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="lbl"><span id="submitText">Register &amp; pay ₹250</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <span class="spin" aria-hidden="true"></span>
         </button>
       </form>
     </section>
 
+    <!-- Step 2: pay -->
+    <section class="card stagger" id="payCard" hidden aria-labelledby="payTitle">
+      <div class="hero rupee" style="--i:0" aria-hidden="true">₹</div>
+      <h2 id="payTitle" style="--i:1">Pay in advance</h2>
+      <div class="amount" id="payAmount" style="--i:1">₹250</div>
+      <div class="booking" style="--i:2">Booking ID <span class="pill" id="payBooking">CR0000</span></div>
+      <ul class="names" id="payNames" style="--i:2"></ul>
+
+      <div style="--i:3">
+        <a class="btn green" id="gpayBtn" href="#">
+          <span class="lbl">
+            <span class="gpay-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 14a6 6 0 0 1 0-4V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14Z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 5.9 12 5.9Z"/></svg></span>
+            Pay with Google Pay
+          </span>
+        </a>
+        <a class="btn ghost" id="upiBtn" href="#">Pay with another UPI app</a>
+
+        <details class="qr" id="qrBox">
+          <summary>Scan QR code to pay</summary>
+          <div class="qr-body">
+            <div class="qr-box"><img id="qrImg" alt="UPI payment QR code"></div>
+            <p>Scan with Google Pay, PhonePe, Paytm or any UPI app.</p>
+          </div>
+        </details>
+
+        <div class="upi-row">
+          <div><small>UPI ID</small><code id="upiId">tamililakiya74-2@okicici</code></div>
+          <button type="button" class="copy" id="copyBtn">Copy</button>
+        </div>
+        <p class="hint" id="payHint"></p>
+      </div>
+
+      <div class="paid-box" id="paidBox" style="--i:4">
+        <div class="divider">After paying</div>
+        <div class="field" id="utrField">
+          <input id="utr" type="text" inputmode="numeric" autocomplete="off" maxlength="35" placeholder=" " aria-describedby="utrErr">
+          <label for="utr">UPI transaction ID (optional)</label>
+          <span class="err" id="utrErr" role="alert"></span>
+        </div>
+        <button class="btn" id="paidBtn" type="button">
+          <span class="lbl">I have paid <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span class="spin" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="link-btn" id="newFromPay">Start a new registration</button>
+      </div>
+    </section>
+
+    <!-- Step 3: done -->
     <section class="card done stagger" id="doneCard" hidden aria-live="polite">
       <svg class="check" viewBox="0 0 100 100" aria-hidden="true" style="--i:0">
         <circle cx="50" cy="50" r="46"/>
         <path d="M30 52 l14 14 l27 -30"/>
       </svg>
-      <h2 style="--i:1">Thanks, <span id="doneName"></span>!</h2>
-      <p style="--i:2">You are registered for the Carol Round with T-shirt size <span class="pill" id="doneSize"></span></p>
-      <button class="btn ghost" id="againBtn" type="button" style="--i:3">Register another person</button>
+      <h2 style="--i:1">Thank you, <span id="doneName"></span>!</h2>
+      <p style="--i:2">Booking <span class="pill" id="doneBooking"></span> is registered for the Carol Round. The organiser will confirm your payment.</p>
+      <ul class="names" id="doneNames" style="--i:2"></ul>
+      <button class="btn ghost" id="againBtn" type="button" style="--i:3">New registration</button>
     </section>
   </main>
 
@@ -334,73 +458,138 @@
 (function () {
   'use strict';
 
-  // Only needed if you host this file OUTSIDE Apps Script (Netlify, GitHub Pages...):
-  // paste your web app URL ending in /exec here.
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxWnWaKE8GjSA9U8a9zRwCiOHfLwyhsXU7kCLmavns1RDi86AEo3tddEIH1FjwbCppe/exec';
+  var CONFIG = {
+    ENDPOINT: 'https://script.google.com/macros/s/AKfycbxWnWaKE8GjSA9U8a9zRwCiOHfLwyhsXU7kCLmavns1RDi86AEo3tddEIH1FjwbCppe/exec',
+    PRICE: 250,
+    UPI_ID: 'tamililakiya74-2@okicici',
+    PAYEE: 'Carol Round',
+    NOTE: 'Carol Round T-shirt',
+    MAX_PEOPLE: 10,
+    STORE_KEY: 'carolRoundBooking'
+  };
+  var SIZES = [['XS', 0.72], ['S', 0.8], ['M', 0.88], ['L', 0.96], ['XL', 1.04], ['XXL', 1.12], ['3XL', 1.2]];
 
-  var hasGas = typeof google !== 'undefined' && google.script && google.script.run;
   var isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
-  var demo = !hasGas && !ENDPOINT && (isLocal || /[?&]demo=1\b/.test(location.search));
+  var demo = /[?&]demo=1\b/.test(location.search) || (!CONFIG.ENDPOINT && isLocal);
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isMobile = isAndroid || isIOS;
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var $ = function (id) { return document.getElementById(id); };
-  var form = $('form'), nameEl = $('name'), nameField = $('nameField'), sizeField = $('sizeField');
-  var btn = $('submitBtn'), formCard = $('formCard'), doneCard = $('doneCard');
-  var busy = false, subId = null, toastTimer = null;
+  var form = $('form'), peopleEl = $('people'), addBtn = $('addBtn');
+  var formCard = $('formCard'), payCard = $('payCard'), doneCard = $('doneCard');
+  var uid = 0, busy = false, subId = null, booking = null, toastTimer = null, wentToPay = false;
 
-  // Warm up the backend so the first submit is fast.
-  try {
-    if (hasGas) google.script.run.withFailureHandler(function () {}).ping();
-    else if (ENDPOINT) fetch(ENDPOINT + '?ping=1', { mode: 'no-cors' }).catch(function () {});
-  } catch (e) {}
+  function rupees(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+  function store(b) { try { if (b) localStorage.setItem(CONFIG.STORE_KEY, JSON.stringify(b)); else localStorage.removeItem(CONFIG.STORE_KEY); } catch (e) {} }
+  function loadStored() { try { return JSON.parse(localStorage.getItem(CONFIG.STORE_KEY) || 'null'); } catch (e) { return null; } }
+  function canVibrate() { return navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive); }
 
-  function makeId() {
-    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-    return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  // Warm up the backend so the first submit is quick.
+  if (CONFIG.ENDPOINT && !demo) { try { fetch(CONFIG.ENDPOINT + '?ping=1', { mode: 'no-cors' }).catch(function () {}); } catch (e) {} }
+
+  /* ---------------- People ---------------- */
+
+  function personHTML(id) {
+    var chips = SIZES.map(function (s) {
+      return '<label class="size"><input type="radio" name="size-' + id + '" value="' + s[0] + '">' +
+        '<span class="chip" style="--s:' + s[1] + '"><svg aria-hidden="true"><use href="#tee"/></svg><b>' + s[0] + '</b></span></label>';
+    }).join('');
+    return '' +
+      '<div class="person-head"><span class="pnum"></span>' +
+        '<button type="button" class="rm" aria-label="Remove this person"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+      '</div>' +
+      '<div class="field">' +
+        '<input id="name-' + id + '" type="text" placeholder=" " autocomplete="' + (id === 1 ? 'name' : 'off') + '" autocapitalize="words" maxlength="80" enterkeyhint="done">' +
+        '<label for="name-' + id + '">Full name</label>' +
+        '<span class="err" role="alert"></span>' +
+      '</div>' +
+      '<fieldset class="sizes-fs"><legend>T-shirt size</legend><div class="sizes">' + chips + '</div>' +
+        '<span class="err" role="alert"></span></fieldset>';
   }
 
-  function send(data) {
-    if (hasGas) {
-      return new Promise(function (resolve, reject) {
-        google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).submitEntry(data);
-      });
+  function addPerson(animate) {
+    if (peopleEl.children.length >= CONFIG.MAX_PEOPLE) return;
+    var id = ++uid;
+    var el = document.createElement('div');
+    el.className = 'person' + (animate ? ' enter' : '');
+    el.innerHTML = personHTML(id);
+    peopleEl.appendChild(el);
+    subId = null;
+    refresh();
+    if (animate) {
+      if (canVibrate()) navigator.vibrate(8);
+      setTimeout(function () { el.querySelector('input[type=text]').focus({ preventScroll: true }); el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); }, 60);
     }
-    if (ENDPOINT) {
-      var ctrl = window.AbortController ? new AbortController() : null;
-      if (ctrl) setTimeout(function () { ctrl.abort(); }, 20000);
-      return fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // avoids CORS preflight
-        body: JSON.stringify(data),
-        redirect: 'follow',
-        signal: ctrl ? ctrl.signal : undefined
-      }).then(function (r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      });
+  }
+
+  function removePerson(el) {
+    if (peopleEl.children.length <= 1) return;
+    el.classList.add('removing');
+    setTimeout(function () { el.remove(); subId = null; refresh(); }, reduceMotion ? 0 : 260);
+  }
+
+  function refresh() {
+    var list = peopleEl.children, n = list.length;
+    for (var i = 0; i < n; i++) list[i].querySelector('.pnum').textContent = 'Person ' + (i + 1);
+    peopleEl.classList.toggle('multi', n > 1);
+    addBtn.hidden = n >= CONFIG.MAX_PEOPLE;
+    $('countText').textContent = n + (n === 1 ? ' T-shirt' : ' T-shirts') + ' × ' + rupees(CONFIG.PRICE);
+    var t = $('totalText'), next = rupees(n * CONFIG.PRICE);
+    if (t.textContent !== next) { t.textContent = next; t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump'); }
+    $('submitText').textContent = 'Register & pay ' + next;
+  }
+
+  addBtn.addEventListener('click', function () { addPerson(true); });
+  peopleEl.addEventListener('click', function (e) {
+    var rm = e.target.closest('.rm');
+    if (rm) removePerson(rm.closest('.person'));
+  });
+  peopleEl.addEventListener('input', function (e) {
+    subId = null;
+    var f = e.target.closest('.field');
+    if (f) f.classList.remove('invalid');
+  });
+  peopleEl.addEventListener('change', function (e) {
+    if (e.target.type === 'radio') {
+      subId = null;
+      e.target.closest('fieldset').classList.remove('invalid');
+      if (canVibrate()) navigator.vibrate(8);
     }
+  });
+
+  /* ---------------- Network ---------------- */
+
+  function post(data) {
     if (demo) {
       return new Promise(function (resolve) {
-        setTimeout(function () { resolve({ ok: true, name: data.name, size: data.size }); }, 650);
+        setTimeout(function () {
+          if (data.action === 'paid') return resolve({ ok: true, bookingId: data.bookingId });
+          resolve({ ok: true, bookingId: 'CRTEST', count: data.people.length, price: CONFIG.PRICE, total: data.people.length * CONFIG.PRICE, people: data.people });
+        }, 600);
       });
     }
-    return Promise.reject({ userMsg: 'This form is not connected yet.' });
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
+    return fetch(CONFIG.ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data),
+      redirect: 'follow',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }, function (err) {
+      clearTimeout(timer);
+      throw { userMsg: err && err.name === 'AbortError' ? 'This is taking too long. Please try again.' : 'Could not connect. Check your internet and try again.' };
+    });
   }
 
-  function withTimeout(p, ms) {
-    return Promise.race([p, new Promise(function (_, reject) {
-      setTimeout(function () { reject({ userMsg: 'This is taking too long. Please try again.' }); }, ms);
-    })]);
-  }
-
-  function setError(box, errEl, msg) {
-    errEl.textContent = msg;
-    box.classList.add('invalid');
-  }
-  function clearError(box, errEl) {
-    box.classList.remove('invalid');
-    errEl.textContent = '';
-  }
+  /* ---------------- UI helpers ---------------- */
 
   function toast(msg) {
     var t = $('toast');
@@ -409,91 +598,218 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3800);
   }
-
-  function shake() {
-    formCard.classList.remove('shake');
-    void formCard.offsetWidth;
-    formCard.classList.add('shake');
-  }
-
-  function setBusy(on) {
+  function shake(card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+  function setBusy(btn, on) {
     busy = on;
     btn.classList.toggle('loading', on);
     btn.disabled = on;
     btn.setAttribute('aria-busy', on ? 'true' : 'false');
   }
+  function showCard(from, to, after) {
+    var go = function () {
+      [formCard, payCard, doneCard].forEach(function (c) { c.hidden = c !== to; c.classList.remove('leaving'); });
+      window.scrollTo(0, 0);
+      if (after) after();
+    };
+    if (!from || from.hidden || reduceMotion) return go();
+    from.classList.add('leaving');
+    setTimeout(go, 260);
+  }
+  function fillNames(ul, people) {
+    ul.innerHTML = '';
+    people.forEach(function (p) {
+      var li = document.createElement('li');
+      var s = document.createElement('span'); s.textContent = p.name;
+      var b = document.createElement('b'); b.textContent = p.size;
+      li.appendChild(s); li.appendChild(b); ul.appendChild(li);
+    });
+  }
 
-  // Any change to the entry makes it a new submission.
-  nameEl.addEventListener('input', function () { subId = null; clearError(nameField, $('nameErr')); });
-  form.addEventListener('change', function (e) {
-    if (e.target.name === 'size') {
-      subId = null;
-      clearError(sizeField, $('sizeErr'));
-      if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(8);
-    }
-  });
+  /* ---------------- Step 1: register ---------------- */
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (busy) return;
-
-    var name = nameEl.value.replace(/\s+/g, ' ').trim();
-    var picked = form.querySelector('input[name="size"]:checked');
-    var valid = true;
-
-    if (!name) { setError(nameField, $('nameErr'), 'Please enter your full name'); valid = false; }
-    if (!picked) { setError(sizeField, $('sizeErr'), 'Please choose your T-shirt size'); valid = false; }
-    if (!valid) {
-      shake();
-      if (!name) nameEl.focus();
+    var people = [], firstBad = null;
+    Array.prototype.forEach.call(peopleEl.children, function (el, i) {
+      var input = el.querySelector('input[type=text]');
+      var name = input.value.replace(/\s+/g, ' ').trim();
+      var picked = el.querySelector('input[type=radio]:checked');
+      var field = el.querySelector('.field'), fs = el.querySelector('fieldset');
+      if (!name) {
+        field.querySelector('.err').textContent = 'Please enter the full name';
+        field.classList.add('invalid');
+        firstBad = firstBad || input;
+      }
+      if (!picked) {
+        fs.querySelector('.err').textContent = 'Please choose a T-shirt size';
+        fs.classList.add('invalid');
+        firstBad = firstBad || fs;
+      }
+      people.push({ name: name, size: picked ? picked.value : '' });
+    });
+    if (firstBad) {
+      shake(formCard);
+      if (firstBad.focus && firstBad.tagName === 'INPUT') firstBad.focus();
+      else firstBad.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
       return;
     }
-    if (navigator.onLine === false) { toast('You are offline. Check your connection.'); shake(); return; }
+    if (navigator.onLine === false) { toast('You are offline. Check your connection.'); shake(formCard); return; }
 
-    nameEl.blur();
-    setBusy(true);
-    subId = subId || makeId();
+    var btn = $('submitBtn');
+    if (document.activeElement) document.activeElement.blur();
+    setBusy(btn, true);
+    subId = subId || (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
 
-    withTimeout(send({ name: name, size: picked.value, id: subId, website: $('website').value }), 25000)
+    post({ action: 'register', people: people, id: subId, website: $('website').value })
       .then(function (res) {
         if (!res || !res.ok) throw { userMsg: (res && res.error) || 'Could not save. Please try again.' };
-        showDone(name, picked.value);
+        booking = { bookingId: res.bookingId, total: res.total, people: res.people || people, t: Date.now(), paid: false };
+        store(booking);
+        showPay(formCard);
       })
       .catch(function (err) {
         console.error(err);
-        toast((err && err.userMsg) || 'Could not submit. Check your connection and try again.');
-        shake();
+        toast((err && err.userMsg) || 'Could not register. Please try again.');
+        shake(formCard);
       })
-      .then(function () { setBusy(false); });
+      .then(function () { setBusy(btn, false); });
   });
 
-  function showDone(name, size) {
-    $('doneName').textContent = name.split(' ')[0];
-    $('doneSize').textContent = size;
-    if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate([12, 40, 18]);
-    formCard.classList.add('leaving');
-    setTimeout(function () {
-      formCard.hidden = true;
-      formCard.classList.remove('leaving');
-      doneCard.hidden = false;
-      confetti();
-      $('againBtn').focus({ preventScroll: true });
-    }, reduceMotion ? 0 : 260);
+  /* ---------------- Step 2: pay ---------------- */
+
+  function upiQuery(b) {
+    return 'pa=' + CONFIG.UPI_ID +
+      '&pn=' + encodeURIComponent(CONFIG.PAYEE) +
+      '&am=' + Number(b.total).toFixed(2) +
+      '&cu=INR' +
+      '&tn=' + encodeURIComponent(CONFIG.NOTE + ' ' + b.bookingId);
   }
 
-  $('againBtn').addEventListener('click', function () {
-    form.reset();
-    subId = null;
-    doneCard.classList.add('leaving');
-    setTimeout(function () {
-      doneCard.hidden = true;
-      doneCard.classList.remove('leaving');
-      formCard.hidden = false;
-      nameEl.focus();
-    }, reduceMotion ? 0 : 260);
+  function showPay(from) {
+    var b = booking, q = upiQuery(b), upi = 'upi://pay?' + q;
+    $('payAmount').textContent = rupees(b.total);
+    $('payBooking').textContent = b.bookingId;
+    fillNames($('payNames'), b.people);
+
+    var gpay = $('gpayBtn'), other = $('upiBtn'), qr = $('qrBox');
+    if (isAndroid) {
+      gpay.href = 'intent://pay?' + q + '#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end';
+      other.href = upi;
+      gpay.hidden = false; other.hidden = false; qr.open = false;
+    } else if (isIOS) {
+      gpay.href = 'tez://upi/pay?' + q;
+      gpay.hidden = false; other.hidden = true; qr.open = false;
+    } else {
+      gpay.hidden = true; other.hidden = true; qr.open = true;
+    }
+    $('payHint').textContent = isMobile
+      ? 'If Google Pay shows an error, pay ' + rupees(b.total) + ' to the UPI ID above and write ' + b.bookingId + ' in the note.'
+      : 'Scan the QR code with Google Pay on your phone, or pay ' + rupees(b.total) + ' to the UPI ID above with ' + b.bookingId + ' in the note.';
+    $('utr').value = '';
+    $('utrField').classList.remove('invalid');
+    renderQR(upi);
+    showCard(from, payCard);
+  }
+
+  var qrLoading = null;
+  function renderQR(text) {
+    var img = $('qrImg');
+    var draw = function () {
+      try {
+        var qr = window.qrcode(0, 'M');
+        qr.addData(text);
+        qr.make();
+        img.src = qr.createDataURL(6, 2);
+      } catch (e) { console.error(e); }
+    };
+    if (window.qrcode) return draw();
+    if (!qrLoading) {
+      qrLoading = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+        s.onload = resolve; s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+    qrLoading.then(draw, function () { $('qrBox').hidden = true; });
+  }
+
+  [$('gpayBtn'), $('upiBtn')].forEach(function (a) {
+    a.addEventListener('click', function () { wentToPay = true; });
+  });
+  // When they come back from the UPI app, point them at "I have paid".
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && wentToPay && !payCard.hidden) {
+      var box = $('paidBox');
+      box.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      box.classList.remove('nudge'); void box.offsetWidth; box.classList.add('nudge');
+    }
   });
 
-  // Small, dependency-free confetti burst.
+  $('copyBtn').addEventListener('click', function () {
+    var done = function () { toast('UPI ID copied'); var b = $('copyBtn'); b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(CONFIG.UPI_ID).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var t = document.createElement('textarea');
+      t.value = CONFIG.UPI_ID; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('Copy failed. UPI ID: ' + CONFIG.UPI_ID); }
+      t.remove();
+    }
+  });
+
+  $('utr').addEventListener('input', function () { $('utrField').classList.remove('invalid'); });
+
+  $('paidBtn').addEventListener('click', function () {
+    if (busy || !booking) return;
+    var utr = $('utr').value.replace(/[\s-]/g, '');
+    if (utr && !/^[A-Za-z0-9]{6,35}$/.test(utr)) {
+      $('utrErr').textContent = 'Check the transaction ID (letters and numbers only)';
+      $('utrField').classList.add('invalid');
+      shake(payCard);
+      return;
+    }
+    var btn = $('paidBtn');
+    setBusy(btn, true);
+    post({ action: 'paid', bookingId: booking.bookingId, utr: utr })
+      .then(function (res) {
+        if (!res || !res.ok) throw { userMsg: (res && res.error) || 'Could not save. Please try again.' };
+        booking.paid = true;
+        store(null);
+        showDone(payCard);
+      })
+      .catch(function (err) {
+        console.error(err);
+        toast((err && err.userMsg) || 'Could not save. Please try again.');
+        shake(payCard);
+      })
+      .then(function () { setBusy(btn, false); });
+  });
+
+  /* ---------------- Step 3: done ---------------- */
+
+  function showDone(from) {
+    $('doneName').textContent = booking.people[0].name.split(' ')[0];
+    $('doneBooking').textContent = booking.bookingId;
+    fillNames($('doneNames'), booking.people);
+    if (canVibrate()) navigator.vibrate([12, 40, 18]);
+    showCard(from, doneCard, confetti);
+  }
+
+  function startOver(from) {
+    store(null);
+    booking = null; subId = null; wentToPay = false;
+    peopleEl.innerHTML = '';
+    form.reset();
+    addPerson(false);
+    showCard(from, formCard);
+  }
+  $('againBtn').addEventListener('click', function () { startOver(doneCard); });
+  $('newFromPay').addEventListener('click', function () { startOver(payCard); });
+
   function confetti() {
     if (reduceMotion) return;
     var c = $('confetti'), ctx = c.getContext('2d');
@@ -501,16 +817,12 @@
     var W = innerWidth, H = innerHeight;
     c.width = W * dpr; c.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var colors = ['#4f46e5', '#7c3aed', '#06b6d4', '#10b981', '#f59e0b', '#ec4899'];
+    var colors = ['#4f46e5', '#7c3aed', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#ef4444'];
     var cx = W / 2, cy = Math.min(H * 0.36, doneCard.getBoundingClientRect().top + 70);
     var parts = [];
-    for (var i = 0; i < 130; i++) {
+    for (var i = 0; i < 140; i++) {
       var a = Math.random() * Math.PI * 2, v = 3 + Math.random() * 8;
-      parts.push({
-        x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5,
-        w: 5 + Math.random() * 6, h: 3 + Math.random() * 4,
-        r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.35, c: colors[i % colors.length]
-      });
+      parts.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5, w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.35, c: colors[i % colors.length] });
     }
     var start = performance.now(), DUR = 2300;
     (function frame(now) {
@@ -519,18 +831,23 @@
       ctx.globalAlpha = Math.max(0, 1 - t / DUR);
       for (var j = 0; j < parts.length; j++) {
         var p = parts[j];
-        p.vy += 0.2; p.vx *= 0.985; p.vy *= 0.985;
-        p.x += p.vx; p.y += p.vy; p.r += p.vr;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.r);
-        ctx.fillStyle = p.c;
+        p.vy += 0.2; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
         ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 1);
         ctx.restore();
       }
-      if (t < DUR) requestAnimationFrame(frame);
-      else ctx.clearRect(0, 0, W, H);
+      if (t < DUR) requestAnimationFrame(frame); else ctx.clearRect(0, 0, W, H);
     })(start);
+  }
+
+  /* ---------------- Start ---------------- */
+
+  addPerson(false);
+  // Came back after switching to the UPI app and the page reloaded: resume payment.
+  var saved = loadStored();
+  if (saved && !saved.paid && saved.bookingId && Date.now() - saved.t < 24 * 3600 * 1000) {
+    booking = saved;
+    showPay(null);
   }
 })();
 </script>
