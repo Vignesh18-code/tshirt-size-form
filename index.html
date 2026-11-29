@@ -322,6 +322,9 @@
     transition: transform 0.15s;
   }
   .copy:active { transform: scale(0.95); }
+  .pay-intro { margin: 0 0 14px; text-align: center; font-size: 15px; font-weight: 700; }
+  .copy-big { height: 54px; margin: 10px 0 2px; font-size: 17px; }
+  .copy-big[hidden], .steps p[hidden] { display: none; }
   .pay-note { margin: 8px 4px 12px; text-align: center; font-size: 14px; color: var(--muted); }
   .pay-note b { color: var(--text); }
   #appPay[hidden] { display: none; }
@@ -426,26 +429,31 @@
           <a class="btn ghost" id="upiBtn" href="#">PhonePe, Paytm or other UPI app</a>
           <div class="divider" id="manualTitle">If Google Pay shows an error</div>
         </div>
+        <p class="pay-intro" id="payIntro">Pay with Google Pay in 3 easy steps</p>
         <ol class="steps">
           <li><span class="num">1</span><div>
-            <b>Copy the UPI ID</b>
+            <b id="step1Title">Tap Pay with Google Pay</b>
+            <p id="step1Text">The UPI ID is copied and Google Pay opens.</p>
+            <button type="button" class="btn green copy-big" id="gpayOpenBtn">
+              <span class="lbl"><span class="gpay-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3Z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22Z"/><path fill="#FBBC05" d="M6.4 14a6 6 0 0 1 0-4V7.4H3.1a10 10 0 0 0 0 9.2L6.4 14Z"/><path fill="#EA4335" d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 5.9 12 5.9Z"/></svg></span> Pay with Google Pay</span>
+            </button>
             <div class="upi-row">
               <div><small>Pay to TAMILILAKIYA</small><code id="upiId">tamililakiya74-2@okicici</code></div>
               <button type="button" class="copy" id="copyBtn">Copy</button>
             </div>
           </div></li>
           <li><span class="num">2</span><div>
-            <b>Open Google Pay, PhonePe or Paytm</b>
-            <p>Tap <em>Pay UPI ID or number</em> and paste the UPI ID.</p>
+            <b>In Google Pay, tap <em>Pay UPI ID or number</em></b>
+            <p>Paste the UPI ID: press and hold the box, then tap Paste.</p>
           </div></li>
           <li><span class="num">3</span><div>
-            <b>Pay <span class="code" id="stepAmount">&#8377;250</span></b>
+            <b>Enter <span class="code" id="stepAmount">&#8377;250</span> and pay</b>
             <p>Write <span class="code" id="stepNote">CR0000</span> in the note, then enter your UPI PIN.</p>
           </div></li>
         </ol>
 
         <details class="qr" id="qrBox">
-          <summary>Or pay by scanning a QR code</summary>
+          <summary>Or scan the QR code in Google Pay</summary>
           <div class="qr-body">
             <div class="qr-box"><img id="qrImg" alt="UPI QR code for tamililakiya74-2@okicici"></div>
             <p id="qrHint"></p>
@@ -496,7 +504,10 @@
     PAYEE: 'TAMILILAKIYA',
     NOTE: 'Carol Round T-shirt',
     MAX_PEOPLE: 10,
-    STORE_KEY: 'carolRoundBooking'
+    STORE_KEY: 'carolRoundBooking',
+    // Google Pay blocks payment links to a personal UPI ID ("exceeded the bank limit").
+    // Set to true only after switching UPI_ID to a business / merchant UPI ID.
+    PAY_LINKS: false
   };
   var SIZES = [['XS', 0.72], ['S', 0.8], ['M', 0.88], ['L', 0.96], ['XL', 1.04], ['XXL', 1.12], ['3XL', 1.2]];
 
@@ -717,9 +728,15 @@
     $('stepAmount').textContent = amount;
     $('stepNote').textContent = b.bookingId;
     $('gpayAmount').textContent = amount;
-    var q = 'pa=' + CONFIG.UPI_ID + '&pn=' + encodeURIComponent(CONFIG.PAYEE) + '&cu=INR' +
+    // With a business UPI ID (PAY_LINKS true) the amount can be filled in for them.
+    var q = 'pa=' + CONFIG.UPI_ID + '&pn=' + encodeURIComponent(CONFIG.PAYEE) +
+            (CONFIG.PAY_LINKS ? '&am=' + Number(b.total).toFixed(2) : '') + '&cu=INR' +
             '&tn=' + encodeURIComponent(CONFIG.NOTE + ' ' + b.bookingId);
-    $('appPay').hidden = !isMobile;
+    $('appPay').hidden = !(isMobile && CONFIG.PAY_LINKS);
+    $('gpayOpenBtn').hidden = !isMobile || CONFIG.PAY_LINKS;
+    $('step1Title').textContent = isMobile && !CONFIG.PAY_LINKS ? 'Tap Pay with Google Pay' : 'Copy the UPI ID';
+    $('step1Text').hidden = !isMobile || CONFIG.PAY_LINKS;
+    $('payIntro').textContent = isMobile ? 'Pay with Google Pay in 3 easy steps' : 'Pay from your phone in 3 easy steps';
     if (isAndroid) {
       $('gpayBtn').href = 'intent://pay?' + q + '#Intent;scheme=upi;package=com.google.android.apps.nbu.paisa.user;end';
       $('upiBtn').href = 'upi://pay?' + q;
@@ -806,6 +823,25 @@
       toast('UPI ID copied. Now open Google Pay.');
       var b = $('copyBtn'); b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1800);
     }, function () { toast('Copy failed. UPI ID: ' + CONFIG.UPI_ID); });
+  });
+
+  var GPAY_PKG = 'com.google.android.apps.nbu.paisa.user';
+  function openGooglePay() {
+    if (isAndroid) {
+      // Ask Play Store to launch Google Pay; if that is not possible it shows the
+      // Google Pay page, which has an Open button.
+      window.location.href = 'intent://launch?id=' + GPAY_PKG +
+        '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' +
+        encodeURIComponent('https://play.google.com/store/apps/details?id=' + GPAY_PKG) + ';end';
+    } else if (isIOS) {
+      window.location.href = 'gpay://';
+    }
+  }
+  $('gpayOpenBtn').addEventListener('click', function () {
+    wentToPay = true;
+    copyUpi().then(function () { toast('UPI ID copied. Paste it in Google Pay.'); },
+                   function () { toast('UPI ID: ' + CONFIG.UPI_ID); })
+      .then(function () { setTimeout(openGooglePay, 350); });
   });
 
   // Pay buttons: copy the UPI ID first (handy if the app shows an error), then open the app.
