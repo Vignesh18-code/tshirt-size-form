@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>T-Shirt Size</title>
+<meta name="description" content="Enter your name and pick your T-shirt size.">
+<meta property="og:title" content="T-Shirt Size">
+<meta property="og:description" content="Enter your name and pick your T-shirt size.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234f46e5'/%3E%3Cpath fill='white' d='M8.2 5 4.5 7.1l1.7 3.1 1.3-.6V19h9V9.6l1.3.6 1.7-3.1L15.8 5c-.4 1.1-1.9 1.8-3.8 1.8S8.6 6.1 8.2 5Z'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f4f5ff;
+    --card: rgba(255, 255, 255, 0.84);
+    --card-border: rgba(255, 255, 255, 0.9);
+    --text: #15162e;
+    --muted: #5f6283;
+    --line: #dcdff2;
+    --field: #ffffff;
+    --accent: #4f46e5;
+    --accent-2: #7c3aed;
+    --accent-3: #06b6d4;
+    --accent-text: #4f46e5;
+    --ok: #10b981;
+    --err: #e11d48;
+    --ring: rgba(79, 70, 229, 0.2);
+    --shadow: 0 24px 70px -24px rgba(49, 46, 129, 0.38);
+    --blob-a: #a5b4fc;
+    --blob-b: #c4b5fd;
+    --blob-c: #67e8f9;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a0b18;
+      --card: rgba(21, 22, 42, 0.8);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #eef0ff;
+      --muted: #a2a5c9;
+      --line: #2b2d4c;
+      --field: #17182f;
+      --accent-text: #a5b4fc;
+      --ring: rgba(129, 140, 248, 0.28);
+      --shadow: 0 24px 70px -20px rgba(0, 0, 0, 0.7);
+      --blob-a: #3730a3;
+      --blob-b: #5b21b6;
+      --blob-c: #0e7490;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a0b18;
+    --card: rgba(21, 22, 42, 0.8);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --text: #eef0ff;
+    --muted: #a2a5c9;
+    --line: #2b2d4c;
+    --field: #17182f;
+    --accent-text: #a5b4fc;
+    --ring: rgba(129, 140, 248, 0.28);
+    --shadow: 0 24px 70px -20px rgba(0, 0, 0, 0.7);
+    --blob-a: #3730a3;
+    --blob-b: #5b21b6;
+    --blob-c: #0e7490;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: grid;
+    place-items: center;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+             max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    overflow-x: hidden;
+  }
+
+  /* Floating background blobs */
+  .bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
+  .blob {
+    position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%;
+    filter: blur(70px); opacity: 0.55; will-change: transform;
+    animation: float 18s ease-in-out infinite alternate;
+  }
+  .b1 { background: var(--blob-a); top: -22vmax; left: -18vmax; }
+  .b2 { background: var(--blob-b); bottom: -26vmax; right: -20vmax; animation-delay: -6s; animation-duration: 22s; }
+  .b3 { background: var(--blob-c); top: 40%; left: 55%; width: 32vmax; height: 32vmax; opacity: 0.35; animation-delay: -11s; }
+  @keyframes float {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(6vmax, 4vmax) scale(1.08); }
+    100% { transform: translate(-4vmax, 7vmax) scale(0.95); }
+  }
+
+  main { position: relative; z-index: 1; width: min(440px, 100%); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    padding: 30px 22px 24px;
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+  }
+  @media (min-width: 420px) { .card { padding: 36px 30px 28px; } }
+  .card[hidden] { display: none; }
+
+  /* Staggered entrance */
+  .stagger > * { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .card.leaving { animation: leave 0.28s ease-in forwards; }
+  @keyframes leave { to { opacity: 0; transform: translateY(-10px) scale(0.98); } }
+  .card.shake { animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+  @keyframes shake {
+    20%, 60% { transform: translateX(-7px); }
+    40%, 80% { transform: translateX(7px); }
+  }
+
+  .hero {
+    width: 64px; height: 64px; border-radius: 20px; margin: 0 auto 16px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2) 60%, var(--accent-3));
+    box-shadow: 0 14px 30px -12px rgba(79, 70, 229, 0.7);
+  }
+  .hero svg { width: 34px; height: 34px; fill: #fff; animation: swing 3.2s ease-in-out infinite; transform-origin: 50% 10%; }
+  @keyframes swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+  h1, h2 { margin: 0; text-align: center; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(24px, 6.4vw, 28px); }
+  h2 { font-size: 24px; }
+  .sub { margin: 6px 0 24px; text-align: center; color: var(--muted); font-size: 15px; }
+
+  /* Name field with floating label */
+  .field { position: relative; margin-bottom: 22px; }
+  .field input {
+    width: 100%; height: 60px; padding: 22px 16px 8px;
+    font: inherit; font-size: 17px; color: var(--text);
+    background: var(--field); border: 1.5px solid var(--line); border-radius: 16px;
+    outline: none; -webkit-appearance: none; appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field label {
+    position: absolute; left: 17px; top: 19px; color: var(--muted); font-size: 17px;
+    pointer-events: none; transform-origin: left top;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s;
+  }
+  .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--ring); }
+  .field input:focus + label,
+  .field input:not(:placeholder-shown) + label { transform: translateY(-11px) scale(0.74); color: var(--accent-text); }
+  .field.invalid input { border-color: var(--err); box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.14); }
+
+  .err {
+    display: block; min-height: 0; max-height: 0; overflow: hidden;
+    color: var(--err); font-size: 13px; font-weight: 600;
+    transition: max-height 0.25s, margin 0.25s, opacity 0.25s; opacity: 0;
+  }
+  .invalid .err { max-height: 24px; margin-top: 6px; opacity: 1; }
+
+  /* Size picker */
+  fieldset { border: 0; margin: 0 0 24px; padding: 0; min-width: 0; }
+  legend { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 10px; padding: 0; letter-spacing: 0.02em; }
+  .sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .size { flex: 0 0 calc((100% - 30px) / 4); position: relative; }
+  .size input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .chip {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    height: 70px; border-radius: 16px; cursor: pointer; user-select: none; -webkit-user-select: none;
+    background: var(--field); border: 1.5px solid var(--line); color: var(--text);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s, border-color 0.2s, background-color 0.2s, box-shadow 0.25s, color 0.2s;
+  }
+  .chip svg {
+    width: 26px; height: 26px; fill: currentColor; color: var(--muted);
+    transform: scale(var(--s, 1)); transition: color 0.2s;
+  }
+  .chip b { font-size: 15px; letter-spacing: 0.01em; }
+  .chip:active { transform: scale(0.93); }
+  @media (hover: hover) { .chip:hover { border-color: var(--accent); } }
+  .size input:checked + .chip {
+    color: #fff; border-color: transparent;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 12px 24px -12px rgba(79, 70, 229, 0.85);
+    animation: pop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .size input:checked + .chip svg { color: #fff; animation: hop 0.5s ease; }
+  .size input:focus-visible + .chip { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @keyframes pop { 0% { transform: scale(0.9); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  @keyframes hop {
+    0% { transform: scale(var(--s)) translateY(0); }
+    40% { transform: scale(var(--s)) translateY(-5px) rotate(-8deg); }
+    100% { transform: scale(var(--s)) translateY(0); }
+  }
+  fieldset.invalid .chip { border-color: rgba(225, 29, 72, 0.55); }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+  /* Submit button */
+  .btn {
+    position: relative; width: 100%; height: 58px; border: 0; border-radius: 18px; cursor: pointer;
+    font: inherit; font-size: 17px; font-weight: 700; color: #fff; letter-spacing: 0.01em;
+    background: linear-gradient(100deg, var(--accent), var(--accent-2), var(--accent));
+    background-size: 220% 100%;
+    box-shadow: 0 16px 30px -14px rgba(79, 70, 229, 0.8);
+    overflow: hidden; -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s, box-shadow 0.2s, background-position 0.6s;
+    animation: sheen 6s linear infinite;
+  }
+  @keyframes sheen { to { background-position: -220% 0; } }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .btn .lbl { display: inline-flex; align-items: center; gap: 8px; transition: opacity 0.2s, transform 0.2s; }
+  .btn .lbl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+  @media (hover: hover) { .btn:hover .lbl svg { transform: translateX(3px); } }
+  .btn .spin {
+    position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px;
+    border: 3px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%;
+    opacity: 0; transform: scale(0.6); transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn.loading { cursor: progress; }
+  .btn.loading .lbl { opacity: 0; transform: translateY(-8px); }
+  .btn.loading .spin { opacity: 1; transform: scale(1); animation: spin 0.75s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .note { margin: 14px 0 0; text-align: center; font-size: 12.5px; color: var(--muted); }
+
+  /* Success card */
+  .done { text-align: center; padding-top: 36px; }
+  .check { width: 96px; height: 96px; margin: 0 auto 18px; display: block; }
+  .check circle { fill: none; stroke: var(--ok); stroke-width: 5; stroke-dasharray: 289; stroke-dashoffset: 289; animation: draw 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards; }
+  .check path { fill: none; stroke: var(--ok); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw 0.35s 0.5s cubic-bezier(0.65, 0, 0.45, 1) forwards; }
+  .check { animation: bump 0.4s 0.8s ease both; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes bump { 50% { transform: scale(1.08); } }
+  .done p { color: var(--muted); margin: 8px 0 26px; font-size: 16px; }
+  .pill {
+    display: inline-block; min-width: 46px; padding: 2px 12px; border-radius: 999px; margin-left: 4px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 800;
+  }
+  .btn.ghost {
+    background: transparent; color: var(--accent-text); box-shadow: none; animation: none;
+    border: 1.5px solid var(--line);
+  }
+  .btn.ghost:focus-visible { outline-color: var(--accent); }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60;
+    max-width: calc(100% - 32px); padding: 13px 18px; border-radius: 14px;
+    background: #1d1e36; color: #fff; font-size: 15px; font-weight: 600; text-align: center;
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+    transform: translate(-50%, 160%); opacity: 0;
+    transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1.2), opacity 0.3s;
+  }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important; animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    .btn.loading .spin { animation: spin 1.2s linear infinite !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="tee" viewBox="0 0 24 24"><path d="M8.2 3 3 5.9l2.4 4.4 1.8-.9V21h9.6V9.4l1.8.9L21 5.9 15.8 3c-.5 1.5-2 2.5-3.8 2.5S8.7 4.5 8.2 3Z"/></symbol>
+  </svg>
+
+  <main>
+    <section class="card stagger" id="formCard" aria-labelledby="title">
+      <div class="hero" style="--i:0"><svg aria-hidden="true"><use href="#tee"/></svg></div>
+      <h1 id="title" style="--i:1">Get your T-shirt</h1>
+      <p class="sub" style="--i:2">Enter your name and pick your size.</p>
+
+      <form id="form" novalidate style="--i:3">
+        <div class="field" id="nameField">
+          <input id="name" name="name" type="text" placeholder=" " autocomplete="name" autocapitalize="words"
+                 maxlength="80" enterkeyhint="done" required aria-describedby="nameErr">
+          <label for="name">Your full name</label>
+          <span class="err" id="nameErr" role="alert"></span>
+        </div>
+
+        <fieldset id="sizeField" aria-describedby="sizeErr">
+          <legend>T-shirt size</legend>
+          <div class="sizes">
+            <label class="size"><input type="radio" name="size" value="XS"><span class="chip" style="--s:.72"><svg aria-hidden="true"><use href="#tee"/></svg><b>XS</b></span></label>
+            <label class="size"><input type="radio" name="size" value="S"><span class="chip" style="--s:.8"><svg aria-hidden="true"><use href="#tee"/></svg><b>S</b></span></label>
+            <label class="size"><input type="radio" name="size" value="M"><span class="chip" style="--s:.88"><svg aria-hidden="true"><use href="#tee"/></svg><b>M</b></span></label>
+            <label class="size"><input type="radio" name="size" value="L"><span class="chip" style="--s:.96"><svg aria-hidden="true"><use href="#tee"/></svg><b>L</b></span></label>
+            <label class="size"><input type="radio" name="size" value="XL"><span class="chip" style="--s:1.04"><svg aria-hidden="true"><use href="#tee"/></svg><b>XL</b></span></label>
+            <label class="size"><input type="radio" name="size" value="XXL"><span class="chip" style="--s:1.12"><svg aria-hidden="true"><use href="#tee"/></svg><b>XXL</b></span></label>
+            <label class="size"><input type="radio" name="size" value="3XL"><span class="chip" style="--s:1.2"><svg aria-hidden="true"><use href="#tee"/></svg><b>3XL</b></span></label>
+          </div>
+          <span class="err" id="sizeErr" role="alert"></span>
+        </fieldset>
+
+        <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button class="btn" id="submitBtn" type="submit">
+          <span class="lbl">Submit <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="spin" aria-hidden="true"></span>
+        </button>
+      </form>
+    </section>
+
+    <section class="card done stagger" id="doneCard" hidden aria-live="polite">
+      <svg class="check" viewBox="0 0 100 100" aria-hidden="true" style="--i:0">
+        <circle cx="50" cy="50" r="46"/>
+        <path d="M30 52 l14 14 l27 -30"/>
+      </svg>
+      <h2 style="--i:1">Thanks, <span id="doneName"></span>!</h2>
+      <p style="--i:2">Your size <span class="pill" id="doneSize"></span> is saved.</p>
+      <button class="btn ghost" id="againBtn" type="button" style="--i:3">Add another person</button>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="assertive"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  'use strict';
+
+  // Only needed if you host this file OUTSIDE Apps Script (Netlify, GitHub Pages...):
+  // paste your web app URL ending in /exec here.
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbxWnWaKE8GjSA9U8a9zRwCiOHfLwyhsXU7kCLmavns1RDi86AEo3tddEIH1FjwbCppe/exec';
+
+  var hasGas = typeof google !== 'undefined' && google.script && google.script.run;
+  var isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var demo = !hasGas && !ENDPOINT && (isLocal || /[?&]demo=1\b/.test(location.search));
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form'), nameEl = $('name'), nameField = $('nameField'), sizeField = $('sizeField');
+  var btn = $('submitBtn'), formCard = $('formCard'), doneCard = $('doneCard');
+  var busy = false, subId = null, toastTimer = null;
+
+  // Warm up the backend so the first submit is fast.
+  try {
+    if (hasGas) google.script.run.withFailureHandler(function () {}).ping();
+    else if (ENDPOINT) fetch(ENDPOINT + '?ping=1', { mode: 'no-cors' }).catch(function () {});
+  } catch (e) {}
+
+  function makeId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+
+  function send(data) {
+    if (hasGas) {
+      return new Promise(function (resolve, reject) {
+        google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).submitEntry(data);
+      });
+    }
+    if (ENDPOINT) {
+      var ctrl = window.AbortController ? new AbortController() : null;
+      if (ctrl) setTimeout(function () { ctrl.abort(); }, 20000);
+      return fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // avoids CORS preflight
+        body: JSON.stringify(data),
+        redirect: 'follow',
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+    }
+    if (demo) {
+      return new Promise(function (resolve) {
+        setTimeout(function () { resolve({ ok: true, name: data.name, size: data.size }); }, 650);
+      });
+    }
+    return Promise.reject({ userMsg: 'This form is not connected yet.' });
+  }
+
+  function withTimeout(p, ms) {
+    return Promise.race([p, new Promise(function (_, reject) {
+      setTimeout(function () { reject({ userMsg: 'This is taking too long. Please try again.' }); }, ms);
+    })]);
+  }
+
+  function setError(box, errEl, msg) {
+    errEl.textContent = msg;
+    box.classList.add('invalid');
+  }
+  function clearError(box, errEl) {
+    box.classList.remove('invalid');
+    errEl.textContent = '';
+  }
+
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3800);
+  }
+
+  function shake() {
+    formCard.classList.remove('shake');
+    void formCard.offsetWidth;
+    formCard.classList.add('shake');
+  }
+
+  function setBusy(on) {
+    busy = on;
+    btn.classList.toggle('loading', on);
+    btn.disabled = on;
+    btn.setAttribute('aria-busy', on ? 'true' : 'false');
+  }
+
+  // Any change to the entry makes it a new submission.
+  nameEl.addEventListener('input', function () { subId = null; clearError(nameField, $('nameErr')); });
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'size') {
+      subId = null;
+      clearError(sizeField, $('sizeErr'));
+      if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(8);
+    }
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+
+    var name = nameEl.value.replace(/\s+/g, ' ').trim();
+    var picked = form.querySelector('input[name="size"]:checked');
+    var valid = true;
+
+    if (!name) { setError(nameField, $('nameErr'), 'Please enter your name'); valid = false; }
+    if (!picked) { setError(sizeField, $('sizeErr'), 'Please pick a size'); valid = false; }
+    if (!valid) {
+      shake();
+      if (!name) nameEl.focus();
+      return;
+    }
+    if (navigator.onLine === false) { toast('You are offline. Check your connection.'); shake(); return; }
+
+    nameEl.blur();
+    setBusy(true);
+    subId = subId || makeId();
+
+    withTimeout(send({ name: name, size: picked.value, id: subId, website: $('website').value }), 25000)
+      .then(function (res) {
+        if (!res || !res.ok) throw { userMsg: (res && res.error) || 'Could not save. Please try again.' };
+        showDone(name, picked.value);
+      })
+      .catch(function (err) {
+        console.error(err);
+        toast((err && err.userMsg) || 'Could not submit. Check your connection and try again.');
+        shake();
+      })
+      .then(function () { setBusy(false); });
+  });
+
+  function showDone(name, size) {
+    $('doneName').textContent = name.split(' ')[0];
+    $('doneSize').textContent = size;
+    if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate([12, 40, 18]);
+    formCard.classList.add('leaving');
+    setTimeout(function () {
+      formCard.hidden = true;
+      formCard.classList.remove('leaving');
+      doneCard.hidden = false;
+      confetti();
+      $('againBtn').focus({ preventScroll: true });
+    }, reduceMotion ? 0 : 260);
+  }
+
+  $('againBtn').addEventListener('click', function () {
+    form.reset();
+    subId = null;
+    doneCard.classList.add('leaving');
+    setTimeout(function () {
+      doneCard.hidden = true;
+      doneCard.classList.remove('leaving');
+      formCard.hidden = false;
+      nameEl.focus();
+    }, reduceMotion ? 0 : 260);
+  });
+
+  // Small, dependency-free confetti burst.
+  function confetti() {
+    if (reduceMotion) return;
+    var c = $('confetti'), ctx = c.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = innerWidth, H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var colors = ['#4f46e5', '#7c3aed', '#06b6d4', '#10b981', '#f59e0b', '#ec4899'];
+    var cx = W / 2, cy = Math.min(H * 0.36, doneCard.getBoundingClientRect().top + 70);
+    var parts = [];
+    for (var i = 0; i < 130; i++) {
+      var a = Math.random() * Math.PI * 2, v = 3 + Math.random() * 8;
+      parts.push({
+        x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5,
+        w: 5 + Math.random() * 6, h: 3 + Math.random() * 4,
+        r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.35, c: colors[i % colors.length]
+      });
+    }
+    var start = performance.now(), DUR = 2300;
+    (function frame(now) {
+      var t = now - start;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = Math.max(0, 1 - t / DUR);
+      for (var j = 0; j < parts.length; j++) {
+        var p = parts[j];
+        p.vy += 0.2; p.vx *= 0.985; p.vy *= 0.985;
+        p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.r);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 1);
+        ctx.restore();
+      }
+      if (t < DUR) requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, W, H);
+    })(start);
+  }
+})();
+</script>
+</body>
+</html>
