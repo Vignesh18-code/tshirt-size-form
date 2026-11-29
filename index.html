@@ -184,8 +184,8 @@
 
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   legend { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 10px; padding: 0; letter-spacing: 0.02em; }
-  .sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
-  .size { flex: 0 0 calc((100% - 27px) / 4); position: relative; }
+  .sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .size { flex: 0 0 calc((100% - 32px) / 5); position: relative; }
   .size input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
   .chip {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
@@ -553,7 +553,7 @@
     // Set to true only after switching UPI_ID to a business / merchant UPI ID.
     PAY_LINKS: false
   };
-  var SIZES = [['XS', 0.72], ['S', 0.8], ['M', 0.88], ['L', 0.96], ['XL', 1.04], ['XXL', 1.12], ['3XL', 1.2]];
+  var SIZES = [['S', 0.8], ['M', 0.88], ['L', 0.96], ['XL', 1.04], ['XXL', 1.12]];
 
   var isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   var demo = /[?&]demo=1\b/.test(location.search) || (!CONFIG.ENDPOINT && isLocal);
