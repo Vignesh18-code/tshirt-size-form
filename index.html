@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
 <title>Carol Round T-Shirt Registration</title>
-<meta name="description" content="Register your name and T-shirt size for the Carol Round. ₹250 per T-shirt, paid in advance.">
+<meta name="description" content="Register your name and T-shirt size for the Carol Round. ₹500 per T-shirt.">
 <meta property="og:title" content="Carol Round T-Shirt Registration">
-<meta property="og:description" content="Register your name and T-shirt size for the Carol Round. ₹250 per T-shirt, paid in advance.">
+<meta property="og:description" content="Register your name and T-shirt size for the Carol Round. ₹500 per T-shirt.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234f46e5'/%3E%3Cpath fill='white' d='M8.2 5 4.5 7.1l1.7 3.1 1.3-.6V19h9V9.6l1.3.6 1.7-3.1L15.8 5c-.4 1.1-1.9 1.8-3.8 1.8S8.6 6.1 8.2 5Z'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -214,6 +214,10 @@
   }
   fieldset.invalid .chip { border-color: rgba(225, 29, 72, 0.55); }
 
+  .field.phone { margin-top: 20px; margin-bottom: 0; }
+  .field.phone input { padding-left: 56px; letter-spacing: 0.03em; }
+  .field.phone label { left: 56px; }
+  .cc { position: absolute; left: 17px; top: 22px; height: 28px; line-height: 28px; font-size: 17px; font-weight: 700; color: var(--muted); pointer-events: none; }
   .add-btn {
     width: 100%; height: 52px; margin-top: 20px; border-radius: 16px; cursor: pointer;
     border: 1.5px dashed var(--accent); background: transparent; color: var(--accent-text);
@@ -390,6 +394,19 @@
   .qr-name { margin: 10px 0 0; color: #15162e; font-weight: 800; letter-spacing: 0.04em; }
   .qr-upi { margin: 2px 0 0; color: #5f6283; font: 600 13px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
   .btn.nudge { animation: nudge 1s ease 2; }
+  .help {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-top: 16px; padding: 12px 14px; border-radius: 18px; background: var(--field); border: 1.5px solid var(--line);
+    font-size: 14px; color: var(--muted); text-align: left;
+  }
+  .help b { color: var(--text); white-space: nowrap; }
+  .help-btns { display: flex; gap: 8px; }
+  .help-btn {
+    display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 12px;
+    background: var(--ring); color: var(--accent-text); font-weight: 700; font-size: 14px; text-decoration: none;
+  }
+  .help-btn svg { width: 16px; height: 16px; fill: currentColor; }
+  .help-btn.wa { background: rgba(37, 211, 102, 0.15); color: #128c4a; }
 
   /* Done */
   .done { text-align: center; padding-top: 34px; }
@@ -430,7 +447,7 @@
       <div class="hero" style="--i:0"><svg aria-hidden="true"><use href="#tee"/></svg></div>
       <h1 id="title" style="--i:1">Carol Round T-Shirt</h1>
       <p class="sub" style="--i:2">Enter your name and choose your T-shirt size.</p>
-      <span class="price-tag" style="--i:2">₹250 per T-shirt, paid in advance</span>
+      <span class="price-tag" style="--i:2">₹500 per T-shirt</span>
 
       <form id="form" novalidate style="--i:3">
         <div id="people" class="people"></div>
@@ -440,15 +457,22 @@
           Add another person
         </button>
 
+        <div class="field phone" id="mobileField">
+          <span class="cc" aria-hidden="true">+91</span>
+          <input id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder=" " aria-describedby="mobileErr">
+          <label for="mobile">Mobile number</label>
+          <span class="err" id="mobileErr" role="alert"></span>
+        </div>
+
         <div class="total" aria-live="polite">
           <span id="countText">1 T-shirt</span>
-          <b id="totalText">₹250</b>
+          <b id="totalText">₹500</b>
         </div>
 
         <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <button class="btn" id="submitBtn" type="submit">
-          <span class="lbl"><span id="submitText">Register &amp; pay ₹250</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="lbl"><span id="submitText">Register &amp; pay ₹500</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <span class="spin" aria-hidden="true"></span>
         </button>
       </form>
@@ -457,7 +481,7 @@
     <!-- Step 2: pay -->
     <section class="card stagger pay" id="payCard" hidden aria-labelledby="payTitle">
       <p class="pay-kicker" style="--i:0">Booking <span class="pill" id="payBooking">CR0000</span></p>
-      <h2 id="payTitle" style="--i:1">Pay <span class="amount-inline" id="payAmount">&#8377;250</span></h2>
+      <h2 id="payTitle" style="--i:1">Pay <span class="amount-inline" id="payAmount">&#8377;500</span></h2>
 
       <div class="voice" id="voiceBox" style="--i:2">
         <button type="button" class="voice-btn" id="voiceBtn" aria-label="Play voice instructions">
@@ -486,6 +510,13 @@
           <span class="lbl">I have paid <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
           <span class="spin" aria-hidden="true"></span>
         </button>
+        <div class="help">
+          <span>Need help? <b>+91 93846 09073</b></span>
+          <div class="help-btns">
+            <a class="help-btn" href="tel:+919384609073"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg> Call</a>
+            <a class="help-btn wa" id="waHelp" href="https://wa.me/919384609073" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg> WhatsApp</a>
+          </div>
+        </div>
         <button type="button" class="link-btn" id="newFromPay">Start a new registration</button>
       </div>
     </section>
@@ -512,7 +543,7 @@
 
   var CONFIG = {
     ENDPOINT: 'https://script.google.com/macros/s/AKfycbxWnWaKE8GjSA9U8a9zRwCiOHfLwyhsXU7kCLmavns1RDi86AEo3tddEIH1FjwbCppe/exec',
-    PRICE: 250,
+    PRICE: 500,
     UPI_ID: 'tamililakiya74-2@okicici',
     PAYEE: 'TAMILILAKIYA',
     NOTE: 'Carol Round T-shirt',
@@ -598,6 +629,7 @@
   }
 
   addBtn.addEventListener('click', function () { addPerson(true); });
+  $('mobile').addEventListener('input', function () { subId = null; $('mobileField').classList.remove('invalid'); });
   peopleEl.addEventListener('click', function (e) {
     var rm = e.target.closest('.rm');
     if (rm) removePerson(rm.closest('.person'));
@@ -703,6 +735,14 @@
       }
       people.push({ name: name, size: picked ? picked.value : '' });
     });
+    var mobileDigits = $('mobile').value.replace(/[^0-9]/g, '');
+    if (mobileDigits.length === 12 && mobileDigits.indexOf('91') === 0) mobileDigits = mobileDigits.slice(2);
+    else if (mobileDigits.length === 11 && mobileDigits.charAt(0) === '0') mobileDigits = mobileDigits.slice(1);
+    if (!/^[6-9][0-9]{9}$/.test(mobileDigits)) {
+      $('mobileErr').textContent = 'Please enter a valid 10-digit mobile number';
+      $('mobileField').classList.add('invalid');
+      firstBad = firstBad || $('mobile');
+    }
     if (firstBad) {
       shake(formCard);
       if (firstBad.focus && firstBad.tagName === 'INPUT') firstBad.focus();
@@ -717,7 +757,7 @@
     setBusy(btn, true);
     subId = subId || (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
 
-    post({ action: 'register', people: people, id: subId, website: $('website').value })
+    post({ action: 'register', people: people, mobile: '+91' + mobileDigits, id: subId, website: $('website').value })
       .then(function (res) {
         if (!res || !res.ok) throw { userMsg: (res && res.error) || 'Could not save. Please try again.' };
         booking = { bookingId: res.bookingId, total: res.total, people: res.people || people, t: Date.now(), paid: false };
@@ -778,6 +818,7 @@
     $('payAmount').textContent = rupees(b.total);
     $('payBooking').textContent = b.bookingId;
     $('voiceProgress').style.width = '0%';
+    $('waHelp').href = 'https://wa.me/919384609073?text=' + encodeURIComponent('Hi, I need help with my Carol Round T-shirt payment. Booking ' + b.bookingId + ', amount ' + rupees(b.total) + '.');
     renderQR('upi://pay?pa=' + CONFIG.UPI_ID + '&pn=' + encodeURIComponent(CONFIG.PAYEE) + '&cu=INR');
     showCard(from, payCard, playVoice);
   }
