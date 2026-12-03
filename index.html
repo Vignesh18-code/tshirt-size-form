@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4f46e5">
-<title>Registration Closed</title>
-<meta name="description" content="Carol Round T-shirt registration is now closed.">
-<meta property="og:title" content="Carol Round T-Shirt Registration">
-<meta property="og:description" content="Registration is now closed. Thank you!">
+<title>T-Shirt Balance Payment</title>
+<meta name="description" content="Carol Round T-shirt balance payment: ₹250 per T-shirt.">
+<meta property="og:title" content="Carol Round T-Shirt Balance Payment">
+<meta property="og:description" content="Carol Round T-shirt balance payment: ₹250 per T-shirt.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%234f46e5'/%3E%3Cpath fill='white' d='M8.2 5 4.5 7.1l1.7 3.1 1.3-.6V19h9V9.6l1.3.6 1.7-3.1L15.8 5c-.4 1.1-1.9 1.8-3.8 1.8S8.6 6.1 8.2 5Z'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -17,10 +17,14 @@
     --text: #15162e;
     --muted: #5f6283;
     --line: #dcdff2;
+    --field: #ffffff;
     --accent: #4f46e5;
     --accent-2: #7c3aed;
     --accent-3: #06b6d4;
     --accent-text: #4f46e5;
+    --ok: #10b981;
+    --err: #e11d48;
+    --ring: rgba(79, 70, 229, 0.2);
     --shadow: 0 24px 70px -24px rgba(49, 46, 129, 0.38);
     --blob-a: #a5b4fc;
     --blob-b: #c4b5fd;
@@ -35,7 +39,9 @@
       --text: #eef0ff;
       --muted: #a2a5c9;
       --line: #2b2d4c;
+      --field: #17182f;
       --accent-text: #a5b4fc;
+      --ring: rgba(129, 140, 248, 0.28);
       --shadow: 0 24px 70px -20px rgba(0, 0, 0, 0.7);
       --blob-a: #3730a3;
       --blob-b: #5b21b6;
@@ -50,7 +56,9 @@
     --text: #eef0ff;
     --muted: #a2a5c9;
     --line: #2b2d4c;
+    --field: #17182f;
     --accent-text: #a5b4fc;
+    --ring: rgba(129, 140, 248, 0.28);
     --shadow: 0 24px 70px -20px rgba(0, 0, 0, 0.7);
     --blob-a: #3730a3;
     --blob-b: #5b21b6;
@@ -65,7 +73,7 @@
     min-height: 100dvh;
     background: var(--bg);
     color: var(--text);
-    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     display: grid;
     place-items: center;
@@ -73,63 +81,849 @@
              max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     overflow-x: hidden;
   }
+
   .bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
-  .blob { position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%; filter: blur(70px); opacity: 0.55; animation: float 18s ease-in-out infinite alternate; }
+  .blob {
+    position: absolute; width: 55vmax; height: 55vmax; border-radius: 50%;
+    filter: blur(70px); opacity: 0.55; will-change: transform;
+    animation: float 18s ease-in-out infinite alternate;
+  }
   .b1 { background: var(--blob-a); top: -22vmax; left: -18vmax; }
   .b2 { background: var(--blob-b); bottom: -26vmax; right: -20vmax; animation-delay: -6s; animation-duration: 22s; }
   .b3 { background: var(--blob-c); top: 40%; left: 55%; width: 32vmax; height: 32vmax; opacity: 0.35; animation-delay: -11s; }
   @keyframes float {
-    0% { transform: translate(0, 0) scale(1); }
-    50% { transform: translate(6vmax, 4vmax) scale(1.08); }
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(6vmax, 4vmax) scale(1.08); }
     100% { transform: translate(-4vmax, 7vmax) scale(0.95); }
   }
 
-  main {
-    position: relative; z-index: 1; width: min(420px, 100%);
-    background: var(--card); border: 1px solid var(--card-border); border-radius: 28px;
-    padding: 40px 24px 30px; text-align: center; box-shadow: var(--shadow);
-    -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+  main { position: relative; z-index: 1; width: min(460px, 100%); margin: 8px 0; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    padding: 28px 20px 22px;
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
   }
-  main > * { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 90ms + 60ms); }
+  @media (min-width: 420px) { .card { padding: 34px 28px 26px; } }
+  .card[hidden] { display: none; }
+
+  .stagger > * { animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 70ms + 60ms); }
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .card.leaving { animation: leave 0.28s ease-in forwards; }
+  @keyframes leave { to { opacity: 0; transform: translateY(-10px) scale(0.98); } }
+  .card.shake { animation: shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+  @keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
 
-  .icon {
-    width: 76px; height: 76px; margin: 0 auto 18px; border-radius: 24px; display: grid; place-items: center;
+  .hero {
+    width: 64px; height: 64px; border-radius: 20px; margin: 0 auto 14px;
+    display: grid; place-items: center; color: #fff;
     background: linear-gradient(135deg, var(--accent), var(--accent-2) 60%, var(--accent-3));
-    box-shadow: 0 16px 34px -14px rgba(79, 70, 229, 0.75);
+    box-shadow: 0 14px 30px -12px rgba(79, 70, 229, 0.7);
   }
-  .icon svg { width: 40px; height: 40px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .icon .hand { transform-origin: 12px 13px; animation: tick 2.4s ease-in-out infinite; }
-  @keyframes tick { 0%, 70% { transform: rotate(0deg); } 85% { transform: rotate(18deg); } 100% { transform: rotate(0deg); } }
+  .hero svg { width: 34px; height: 34px; fill: #fff; animation: swing 3.2s ease-in-out infinite; transform-origin: 50% 10%; }
+  .hero.rupee { font-size: 32px; font-weight: 800; }
+  @keyframes swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 
-  .tag {
-    display: inline-block; margin-bottom: 10px; padding: 4px 12px; border-radius: 999px;
-    font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-    color: #b42318; background: rgba(240, 68, 56, 0.12);
+  h1, h2 { margin: 0; text-align: center; letter-spacing: -0.02em; }
+  h1 { font-size: clamp(24px, 6.4vw, 28px); }
+  h2 { font-size: 26px; }
+  .sub { margin: 6px 0 4px; text-align: center; color: var(--muted); font-size: 15px; }
+  .price-tag {
+    display: table; margin: 10px auto 20px; padding: 5px 12px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; color: var(--accent-text);
+    background: var(--ring);
   }
-  h1 { margin: 0; font-size: clamp(26px, 7vw, 30px); letter-spacing: -0.02em; }
-  p { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
-  .thanks { margin-top: 16px; font-weight: 700; color: var(--accent-text); }
+
+  /* People */
+  .person { position: relative; padding-top: 4px; }
+  .person + .person { margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--line); }
+  .person.enter { animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .person.removing { animation: drop 0.28s ease-in forwards; }
+  @keyframes drop { to { opacity: 0; transform: translateX(24px); } }
+  .person-head { display: none; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .multi .person-head { display: flex; }
+  .pnum { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-text); }
+  .rm {
+    width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--field);
+    color: var(--muted); cursor: pointer; display: grid; place-items: center; padding: 0;
+    -webkit-tap-highlight-color: transparent; transition: color 0.2s, border-color 0.2s, transform 0.15s;
+  }
+  .rm svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  .rm:active { transform: scale(0.9); }
+  @media (hover: hover) { .rm:hover { color: var(--err); border-color: var(--err); } }
+  .person:first-child .rm { visibility: hidden; }
+
+  .field { position: relative; margin-bottom: 16px; }
+  .field input {
+    width: 100%; height: 58px; padding: 22px 16px 8px;
+    font: inherit; font-size: 17px; color: var(--text);
+    background: var(--field); border: 1.5px solid var(--line); border-radius: 16px;
+    outline: none; -webkit-appearance: none; appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field label {
+    position: absolute; left: 17px; top: 18px; color: var(--muted); font-size: 17px;
+    pointer-events: none; transform-origin: left top;
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s;
+  }
+  .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--ring); }
+  .field input:focus + label,
+  .field input:not(:placeholder-shown) + label { transform: translateY(-11px) scale(0.74); color: var(--accent-text); }
+  .field.invalid input { border-color: var(--err); box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.14); }
+
+  .err {
+    display: block; max-height: 0; overflow: hidden; opacity: 0;
+    color: var(--err); font-size: 13px; font-weight: 600;
+    transition: max-height 0.25s, margin 0.25s, opacity 0.25s;
+  }
+  .invalid .err { max-height: 24px; margin-top: 6px; opacity: 1; }
+
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 10px; padding: 0; letter-spacing: 0.02em; }
+  .sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .size { flex: 0 0 calc((100% - 32px) / 5); position: relative; }
+  .size input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .chip {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    height: 66px; border-radius: 16px; cursor: pointer; user-select: none; -webkit-user-select: none;
+    background: var(--field); border: 1.5px solid var(--line); color: var(--text);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s, border-color 0.2s, background-color 0.2s, box-shadow 0.25s, color 0.2s;
+  }
+  .chip svg { width: 24px; height: 24px; fill: currentColor; color: var(--muted); transform: scale(var(--s, 1)); transition: color 0.2s; }
+  .chip b { font-size: 15px; }
+  .chip:active { transform: scale(0.93); }
+  @media (hover: hover) { .chip:hover { border-color: var(--accent); } }
+  .size input:checked + .chip {
+    color: #fff; border-color: transparent;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 12px 24px -12px rgba(79, 70, 229, 0.85);
+    animation: pop 0.42s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .size input:checked + .chip svg { color: #fff; animation: hop 0.5s ease; }
+  .size input:focus-visible + .chip { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @keyframes pop { 0% { transform: scale(0.9); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+  @keyframes hop {
+    0% { transform: scale(var(--s)) translateY(0); }
+    40% { transform: scale(var(--s)) translateY(-5px) rotate(-8deg); }
+    100% { transform: scale(var(--s)) translateY(0); }
+  }
+  fieldset.invalid .chip { border-color: rgba(225, 29, 72, 0.55); }
+
+  .field.phone { margin-top: 20px; margin-bottom: 0; }
+  .field.phone input { padding-left: 56px; letter-spacing: 0.03em; }
+  .field.phone label { left: 56px; }
+  .cc { position: absolute; left: 17px; top: 22px; height: 28px; line-height: 28px; font-size: 17px; font-weight: 700; color: var(--muted); pointer-events: none; }
+  .field.phone { margin-top: 0; }
+  .count-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 16px; padding: 10px 10px 10px 16px; border-radius: 16px;
+    background: var(--field); border: 1.5px solid var(--line);
+  }
+  .count-row > span { font-weight: 700; color: var(--muted); font-size: 15px; }
+  .stepper { display: flex; align-items: center; gap: 6px; }
+  .stepper button {
+    width: 42px; height: 42px; border-radius: 12px; border: 0; cursor: pointer;
+    background: var(--ring); color: var(--accent-text); font-family: inherit; font-size: 24px; font-weight: 700; line-height: 1;
+    -webkit-tap-highlight-color: transparent; transition: transform 0.15s, opacity 0.2s;
+  }
+  .stepper button:active { transform: scale(0.92); }
+  .stepper button:disabled { opacity: 0.35; cursor: default; }
+  .stepper b { min-width: 34px; text-align: center; font-size: 22px; }
+  .add-btn {
+    width: 100%; height: 52px; margin-top: 20px; border-radius: 16px; cursor: pointer;
+    border: 1.5px dashed var(--accent); background: transparent; color: var(--accent-text);
+    font: inherit; font-size: 15px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    -webkit-tap-highlight-color: transparent; transition: background-color 0.2s, transform 0.15s;
+  }
+  .add-btn svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; transition: transform 0.25s; }
+  .add-btn:active { transform: scale(0.98); }
+  @media (hover: hover) { .add-btn:hover { background: var(--ring); } .add-btn:hover svg { transform: rotate(90deg); } }
+  .add-btn[hidden] { display: none; }
+
+  .total {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin: 18px 0 16px; padding: 14px 16px; border-radius: 16px;
+    background: var(--field); border: 1.5px solid var(--line);
+  }
+  .total span { color: var(--muted); font-size: 14px; font-weight: 600; }
+  .total b { font-size: 22px; letter-spacing: -0.01em; display: inline-block; }
+  .total b.bump { animation: bump 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+  @keyframes bump { 50% { transform: scale(1.18); color: var(--accent-text); } }
+
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+  /* Buttons */
+  .btn {
+    position: relative; display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; height: 58px; border: 0; border-radius: 18px; cursor: pointer; text-decoration: none;
+    font: inherit; font-size: 17px; font-weight: 700; color: #fff; letter-spacing: 0.01em;
+    background: linear-gradient(100deg, var(--accent), var(--accent-2), var(--accent));
+    background-size: 220% 100%;
+    box-shadow: 0 16px 30px -14px rgba(79, 70, 229, 0.8);
+    overflow: hidden; -webkit-tap-highlight-color: transparent;
+    transition: transform 0.15s, box-shadow 0.2s;
+    animation: sheen 6s linear infinite;
+  }
+  @keyframes sheen { to { background-position: -220% 0; } }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .btn .lbl { display: inline-flex; align-items: center; gap: 8px; transition: opacity 0.2s, transform 0.2s; }
+  .btn .lbl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+  @media (hover: hover) { .btn:hover .lbl svg { transform: translateX(3px); } }
+  .btn .spin {
+    position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px;
+    border: 3px solid rgba(255, 255, 255, 0.35); border-top-color: #fff; border-radius: 50%;
+    opacity: 0; transform: scale(0.6); transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn.loading { cursor: progress; }
+  .btn.loading .lbl { opacity: 0; transform: translateY(-8px); }
+  .btn.loading .spin { opacity: 1; transform: scale(1); animation: spin 0.75s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .btn.ghost { font-size: 15px; text-align: center; padding: 0 14px; background: transparent; color: var(--accent-text); box-shadow: none; animation: none; border: 1.5px solid var(--line); }
+  .btn.green {
+    background: linear-gradient(100deg, #059669, #10b981, #059669); background-size: 220% 100%;
+    box-shadow: 0 16px 30px -14px rgba(16, 185, 129, 0.8);
+  }
+  .btn + .btn { margin-top: 10px; }
+  .btn[hidden] { display: none; }
+  .link-btn {
+    display: block; margin: 14px auto 0; padding: 6px 10px; border: 0; background: none; cursor: pointer;
+    font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline;
+  }
+
+  /* Payment screen */
+  .amount {
+    margin: 4px 0 2px; text-align: center; font-size: 44px; font-weight: 800; letter-spacing: -0.03em;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .booking { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .pill {
+    display: inline-block; padding: 2px 10px; border-radius: 999px; margin-left: 4px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 800; letter-spacing: 0.03em;
+  }
+  .names { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .names li {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border-radius: 999px;
+    background: var(--field); border: 1.5px solid var(--line); font-size: 14px; font-weight: 600; max-width: 100%;
+  }
+  .names li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .names li b { padding: 1px 8px; border-radius: 999px; background: var(--ring); color: var(--accent-text); font-size: 12px; }
+  .gpay-icon { width: 22px; height: 22px; border-radius: 6px; background: #fff; display: grid; place-items: center; flex: none; }
+  .gpay-icon svg { width: 16px; height: 16px; }
+
+  details.qr { margin-top: 14px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--field); }
+  details.qr summary {
+    list-style: none; cursor: pointer; padding: 13px 16px; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: space-between; -webkit-tap-highlight-color: transparent;
+  }
+  details.qr summary::-webkit-details-marker { display: none; }
+  details.qr summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform 0.2s; }
+  details.qr[open] summary::after { transform: rotate(-135deg); }
+  .qr-body { padding: 0 16px 16px; text-align: center; }
+  .qr-box { display: inline-block; padding: 10px; background: #fff; border-radius: 14px; animation: rise 0.4s both; }
+  .qr-box img { display: block; width: 188px; height: 188px; image-rendering: pixelated; }
+  .qr-body p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+  .upi-row {
+    display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 10px 10px 14px;
+    border-radius: 14px; border: 1.5px solid var(--line); background: var(--field); text-align: left;
+  }
+  .upi-row div { flex: 1; min-width: 0; }
+  .upi-row small { display: block; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .upi-row code { display: block; font: 600 15px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+  .copy {
+    flex: none; height: 38px; padding: 0 14px; border-radius: 12px; border: 0; cursor: pointer;
+    background: var(--ring); color: var(--accent-text); font: inherit; font-size: 14px; font-weight: 700;
+    transition: transform 0.15s;
+  }
+  .copy:active { transform: scale(0.95); }
+  .pay-intro { margin: 0 0 14px; text-align: center; font-size: 15px; font-weight: 700; }
+  .copy-big { height: 54px; margin: 10px 0 2px; font-size: 17px; }
+  .copy-big[hidden], .steps p[hidden] { display: none; }
+  .pay-note { margin: 8px 4px 12px; text-align: center; font-size: 14px; color: var(--muted); }
+  .pay-note b { color: var(--text); }
+  #appPay[hidden] { display: none; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; text-align: left; }
+  .steps li { display: flex; gap: 12px; align-items: flex-start; min-width: 0; }
+  .steps .num {
+    flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 800; font-size: 14px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  }
+  .steps li > div { flex: 1; min-width: 0; }
+  .steps b { display: block; font-size: 16px; line-height: 1.35; padding-top: 3px; }
+  .steps p { margin: 0; color: var(--muted); font-size: 14px; }
+  .steps .upi-row { margin-top: 6px; }
+  .code { font-weight: 800; color: var(--accent-text); letter-spacing: 0.03em; }
+  .qr-body .copy { margin-top: 12px; }
+  .copy[hidden] { display: none; }
+  .hint { margin: 12px 2px 0; font-size: 13px; color: var(--muted); text-align: center; }
+  .divider { display: flex; align-items: center; gap: 10px; margin: 22px 0 16px; color: var(--muted); font-size: 13px; font-weight: 700; }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .paid-box.nudge { animation: nudge 1s ease 2; border-radius: 18px; }
+  @keyframes nudge { 30% { box-shadow: 0 0 0 6px var(--ring); } }
+
+  /* Simple payment screen */
+  .pay { text-align: center; }
+  .pay-kicker { margin: 0 0 6px; color: var(--muted); font-size: 14px; font-weight: 600; }
+  .pay h2 { font-size: 30px; }
+  .amount-inline {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .voice {
+    display: flex; align-items: center; gap: 14px; margin: 18px 0 16px; padding: 12px 16px 12px 12px; text-align: left;
+    border-radius: 22px; background: var(--field); border: 1.5px solid var(--line);
+    box-shadow: 0 10px 30px -18px rgba(79, 70, 229, 0.6);
+  }
+  .voice[hidden] { display: none; }
+  .voice-btn {
+    position: relative; flex: none; width: 58px; height: 58px; border-radius: 50%; border: 0; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); display: grid; place-items: center;
+    box-shadow: 0 10px 22px -10px rgba(79, 70, 229, 0.9); -webkit-tap-highlight-color: transparent; transition: transform 0.15s;
+  }
+  .voice-btn:active { transform: scale(0.94); }
+  .voice-btn svg { width: 26px; height: 26px; fill: currentColor; }
+  .voice-btn .i-pause, .voice.playing .voice-btn .i-play { display: none; }
+  .voice.playing .voice-btn .i-pause { display: block; }
+  .voice-btn::after {
+    content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--accent);
+    opacity: 0; animation: ring 1.8s ease-out infinite;
+  }
+  .voice.playing .voice-btn::after { animation: none; opacity: 0; }
+  @keyframes ring { 0% { opacity: 0.7; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.35); } }
+  .voice.nudge { animation: nudge 1s ease 3; }
+  .voice-info { flex: 1; min-width: 0; }
+  .voice-info b { display: block; font-size: 16px; margin-bottom: 6px; }
+  .voice-bars { display: flex; align-items: flex-end; gap: 3px; height: 18px; margin-bottom: 8px; }
+  .voice-bars i { flex: 1; max-width: 5px; height: 25%; border-radius: 3px; background: var(--accent-text); opacity: 0.45; }
+  .voice.playing .voice-bars i { opacity: 1; animation: eq 0.9s ease-in-out infinite; }
+  .voice-bars i:nth-child(2n) { animation-delay: -0.3s; } .voice-bars i:nth-child(3n) { animation-delay: -0.55s; } .voice-bars i:nth-child(5n) { animation-delay: -0.15s; }
+  @keyframes eq { 0%, 100% { height: 20%; } 50% { height: 100%; } }
+  .voice-track { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .voice-track span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.25s linear; }
+  .qr-card { margin: 0 auto 18px; padding: 18px 18px 14px; border-radius: 24px; background: #fff; max-width: 300px; box-shadow: 0 18px 40px -22px rgba(21, 22, 46, 0.45); border: 1px solid #e6e8f5; }
+  .qr-frame img { display: block; width: 100%; max-width: 240px; aspect-ratio: 1; margin: 0 auto; image-rendering: pixelated; }
+  .qr-name { margin: 10px 0 0; color: #15162e; font-weight: 800; letter-spacing: 0.04em; }
+  .qr-upi { margin: 2px 0 0; color: #5f6283; font: 600 13px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+  .btn.nudge { animation: nudge 1s ease 2; }
+  .help {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-top: 16px; padding: 12px 14px; border-radius: 18px; background: var(--field); border: 1.5px solid var(--line);
+    font-size: 14px; color: var(--muted); text-align: left;
+  }
+  .help b { color: var(--text); white-space: nowrap; }
+  .help-btns { display: flex; gap: 8px; }
+  .help-btn {
+    display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 12px; border-radius: 12px;
+    background: var(--ring); color: var(--accent-text); font-weight: 700; font-size: 14px; text-decoration: none;
+  }
+  .help-btn svg { width: 16px; height: 16px; fill: currentColor; }
+  .help-btn.wa { background: rgba(37, 211, 102, 0.15); color: #128c4a; }
+
+  /* Done */
+  .done { text-align: center; padding-top: 34px; }
+  .check { width: 96px; height: 96px; margin: 0 auto 18px; display: block; animation: bumpcheck 0.4s 0.8s ease both; }
+  .check circle { fill: none; stroke: var(--ok); stroke-width: 5; stroke-dasharray: 289; stroke-dashoffset: 289; animation: draw 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards; }
+  .check path { fill: none; stroke: var(--ok); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw 0.35s 0.5s cubic-bezier(0.65, 0, 0.45, 1) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes bumpcheck { 50% { transform: scale(1.08); } }
+  .done p { color: var(--muted); margin: 8px 0 18px; font-size: 16px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60;
+    max-width: calc(100% - 32px); padding: 13px 18px; border-radius: 14px;
+    background: #1d1e36; color: #fff; font-size: 15px; font-weight: 600; text-align: center;
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.5);
+    transform: translate(-50%, 160%); opacity: 0;
+    transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1.2), opacity 0.3s;
+  }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+  #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+    .btn.loading .spin { animation: spin 1.2s linear infinite !important; }
   }
 </style>
 </head>
 <body>
   <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="tee" viewBox="0 0 24 24"><path d="M8.2 3 3 5.9l2.4 4.4 1.8-.9V21h9.6V9.4l1.8.9L21 5.9 15.8 3c-.5 1.5-2 2.5-3.8 2.5S8.7 4.5 8.2 3Z"/></symbol>
+  </svg>
+
   <main>
-    <div class="icon" style="--i:0" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path class="hand" d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>
-    </div>
-    <span class="tag" style="--i:1">Time over</span>
-    <h1 style="--i:1">Registration closed</h1>
-    <p style="--i:2">T-shirt registration for the Carol Round has ended.</p>
-    <p class="thanks" style="--i:3">Thank you to everyone who registered!</p>
+    <!-- Step 1: who and which size -->
+    <section class="card stagger" id="formCard" aria-labelledby="title">
+      <div class="hero" style="--i:0"><svg aria-hidden="true"><use href="#tee"/></svg></div>
+      <h1 id="title" style="--i:1">T-Shirt Balance Payment</h1>
+      <p class="sub" style="--i:2">The T-shirt price is now ₹500. If you paid ₹250, please pay the balance.</p>
+      <span class="price-tag" style="--i:2">Balance ₹250 per T-shirt</span>
+
+      <form id="form" novalidate style="--i:3">
+        <div class="field" id="nameField">
+          <input id="fullName" type="text" placeholder=" " autocomplete="name" autocapitalize="words" maxlength="80" enterkeyhint="next" aria-describedby="nameErr">
+          <label for="fullName">Full name</label>
+          <span class="err" id="nameErr" role="alert"></span>
+        </div>
+
+        <div class="field phone" id="mobileField">
+          <span class="cc" aria-hidden="true">+91</span>
+          <input id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder=" " aria-describedby="mobileErr">
+          <label for="mobile">Mobile number</label>
+          <span class="err" id="mobileErr" role="alert"></span>
+        </div>
+
+        <div class="count-row">
+          <span>T-shirts you booked</span>
+          <div class="stepper">
+            <button type="button" id="minusBtn" aria-label="Fewer T-shirts">&minus;</button>
+            <b id="countVal" aria-live="polite">1</b>
+            <button type="button" id="plusBtn" aria-label="More T-shirts">+</button>
+          </div>
+        </div>
+
+        <div class="total" aria-live="polite">
+          <span id="countText">1 T-shirt × ₹250</span>
+          <b id="totalText">₹250</b>
+        </div>
+
+        <input class="hp" type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <button class="btn" id="submitBtn" type="submit">
+          <span class="lbl"><span id="submitText">Continue to pay ₹250</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <span class="spin" aria-hidden="true"></span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Step 2: pay -->
+    <section class="card stagger pay" id="payCard" hidden aria-labelledby="payTitle">
+      <p class="pay-kicker" style="--i:0">Balance ID <span class="pill" id="payBooking">BL0000</span></p>
+      <h2 id="payTitle" style="--i:1">Pay <span class="amount-inline" id="payAmount">&#8377;250</span></h2>
+
+      <div class="voice" id="voiceBox" style="--i:2">
+        <button type="button" class="voice-btn" id="voiceBtn" aria-label="Play voice instructions">
+          <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        </button>
+        <div class="voice-info">
+          <b id="voiceLabel">Listen: how to pay</b>
+          <div class="voice-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="voice-track"><span id="voiceProgress"></span></div>
+        </div>
+        <audio id="voice" src="voice-instructions.m4a" preload="auto" playsinline></audio>
+      </div>
+
+      <div class="qr-card" style="--i:3">
+        <div class="qr-frame"><img id="qrImg" alt="UPI QR code to pay TAMILILAKIYA"></div>
+        <p class="qr-name">TAMILILAKIYA</p>
+        <p class="qr-upi">tamililakiya74-2@okicici</p>
+      </div>
+
+      <div style="--i:4">
+        <button type="button" class="btn green" id="saveQr">
+          <span class="lbl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg> Download QR code</span>
+        </button>
+        <button class="btn ghost" id="paidBtn" type="button">
+          <span class="lbl">I have paid <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <span class="spin" aria-hidden="true"></span>
+        </button>
+        <div class="help">
+          <span>Need help? <b>+91 93846 09073</b></span>
+          <div class="help-btns">
+            <a class="help-btn" href="tel:+919384609073"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg> Call</a>
+            <a class="help-btn wa" id="waHelp" href="https://wa.me/919384609073" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg> WhatsApp</a>
+          </div>
+        </div>
+        <button type="button" class="link-btn" id="newFromPay">Start again</button>
+      </div>
+    </section>
+
+    <!-- Step 3: done -->
+    <section class="card done stagger" id="doneCard" hidden aria-live="polite">
+      <svg class="check" viewBox="0 0 100 100" aria-hidden="true" style="--i:0">
+        <circle cx="50" cy="50" r="46"/>
+        <path d="M30 52 l14 14 l27 -30"/>
+      </svg>
+      <h2 style="--i:1">Thank you, <span id="doneName"></span>!</h2>
+      <p style="--i:2">Your balance payment <span class="pill" id="doneBooking"></span> is noted. The organiser will confirm it.</p>
+      <ul class="names" id="doneNames" style="--i:2"></ul>
+      <button class="btn ghost" id="againBtn" type="button" style="--i:3">Pay for another person</button>
+    </section>
   </main>
+
+  <div class="toast" id="toast" role="status" aria-live="assertive"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
 <script>
-  // Forget any unfinished booking saved by the old form on this phone.
-  try { localStorage.removeItem('carolRoundBooking'); } catch (e) {}
+(function () {
+  'use strict';
+
+  var CONFIG = {
+    ENDPOINT: 'https://script.google.com/macros/s/AKfycbxWnWaKE8GjSA9U8a9zRwCiOHfLwyhsXU7kCLmavns1RDi86AEo3tddEIH1FjwbCppe/exec',
+    PRICE: 250,           // balance per T-shirt
+    UPI_ID: 'tamililakiya74-2@okicici',
+    PAYEE: 'TAMILILAKIYA',
+    NOTE: 'Carol Round T-shirt',
+    MAX_PEOPLE: 10,
+    STORE_KEY: 'carolRoundBalance',
+    // Google Pay blocks payment links to a personal UPI ID ("exceeded the bank limit").
+    // Set to true only after switching UPI_ID to a business / merchant UPI ID.
+    PAY_LINKS: false
+  };
+  var SIZES = [['S', 0.8], ['M', 0.88], ['L', 0.96], ['XL', 1.04], ['XXL', 1.12]];
+
+  var isLocal = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var demo = /[?&]demo=1\b/.test(location.search) || (!CONFIG.ENDPOINT && isLocal);
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isMobile = isAndroid || isIOS;
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form');
+  var formCard = $('formCard'), payCard = $('payCard'), doneCard = $('doneCard');
+  var uid = 0, busy = false, subId = null, booking = null, toastTimer = null, wentToPay = false;
+
+  function rupees(n) { return '₹' + Number(n).toLocaleString('en-IN'); }
+  function store(b) { try { if (b) localStorage.setItem(CONFIG.STORE_KEY, JSON.stringify(b)); else localStorage.removeItem(CONFIG.STORE_KEY); } catch (e) {} }
+  function loadStored() { try { return JSON.parse(localStorage.getItem(CONFIG.STORE_KEY) || 'null'); } catch (e) { return null; } }
+  function canVibrate() { return navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive); }
+
+  // Warm up the backend so the first submit is quick.
+  if (CONFIG.ENDPOINT && !demo) { try { fetch(CONFIG.ENDPOINT + '?ping=1', { mode: 'no-cors' }).catch(function () {}); } catch (e) {} }
+
+  /* ---------------- Balance details ---------------- */
+
+  var count = 1;
+  function refresh() {
+    $('countVal').textContent = count;
+    $('minusBtn').disabled = count <= 1;
+    $('plusBtn').disabled = count >= CONFIG.MAX_PEOPLE;
+    $('countText').textContent = count + (count === 1 ? ' T-shirt' : ' T-shirts') + ' × ' + rupees(CONFIG.PRICE);
+    var t = $('totalText'), next = rupees(count * CONFIG.PRICE);
+    if (t.textContent !== next) { t.textContent = next; t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump'); }
+    $('submitText').textContent = 'Continue to pay ' + next;
+  }
+  $('minusBtn').addEventListener('click', function () { if (count > 1) { count--; subId = null; refresh(); } });
+  $('plusBtn').addEventListener('click', function () { if (count < CONFIG.MAX_PEOPLE) { count++; subId = null; refresh(); } });
+  $('fullName').addEventListener('input', function () { subId = null; $('nameField').classList.remove('invalid'); });
+  $('mobile').addEventListener('input', function () { subId = null; $('mobileField').classList.remove('invalid'); });
+
+  /* ---------------- Network ---------------- */
+
+  function post(data) {
+    if (demo) {
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          if (data.action === 'balancePaid') return resolve({ ok: true, bookingId: data.bookingId });
+          resolve({ ok: true, bookingId: 'BLTEST', count: data.count, total: data.count * CONFIG.PRICE, people: [{ name: data.name, size: data.count + (data.count === 1 ? ' T-shirt' : ' T-shirts') }] });
+        }, 600);
+      });
+    }
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
+    return fetch(CONFIG.ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data),
+      redirect: 'follow',
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }, function (err) {
+      clearTimeout(timer);
+      throw { userMsg: err && err.name === 'AbortError' ? 'This is taking too long. Please try again.' : 'Could not connect. Check your internet and try again.' };
+    });
+  }
+
+  /* ---------------- UI helpers ---------------- */
+
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3800);
+  }
+  function shake(card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+  function setBusy(btn, on) {
+    busy = on;
+    btn.classList.toggle('loading', on);
+    btn.disabled = on;
+    btn.setAttribute('aria-busy', on ? 'true' : 'false');
+  }
+  function showCard(from, to, after) {
+    var go = function () {
+      [formCard, payCard, doneCard].forEach(function (c) { c.hidden = c !== to; c.classList.remove('leaving'); });
+      window.scrollTo(0, 0);
+      if (after) after();
+    };
+    if (!from || from.hidden || reduceMotion) return go();
+    from.classList.add('leaving');
+    setTimeout(go, 260);
+  }
+  function fillNames(ul, people) {
+    ul.innerHTML = '';
+    people.forEach(function (p) {
+      var li = document.createElement('li');
+      var s = document.createElement('span'); s.textContent = p.name;
+      var b = document.createElement('b'); b.textContent = p.size;
+      li.appendChild(s); li.appendChild(b); ul.appendChild(li);
+    });
+  }
+
+  /* ---------------- Step 1: details ---------------- */
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var firstBad = null;
+    var name = $('fullName').value.replace(/\s+/g, ' ').trim();
+    if (!name) {
+      $('nameErr').textContent = 'Please enter your full name';
+      $('nameField').classList.add('invalid');
+      firstBad = $('fullName');
+    }
+    var mobileDigits = $('mobile').value.replace(/[^0-9]/g, '');
+    if (mobileDigits.length === 12 && mobileDigits.indexOf('91') === 0) mobileDigits = mobileDigits.slice(2);
+    else if (mobileDigits.length === 11 && mobileDigits.charAt(0) === '0') mobileDigits = mobileDigits.slice(1);
+    if (!/^[6-9][0-9]{9}$/.test(mobileDigits)) {
+      $('mobileErr').textContent = 'Please enter a valid 10-digit mobile number';
+      $('mobileField').classList.add('invalid');
+      firstBad = firstBad || $('mobile');
+    }
+    if (firstBad) { shake(formCard); firstBad.focus(); return; }
+    if (navigator.onLine === false) { toast('You are offline. Check your connection.'); shake(formCard); return; }
+
+    var btn = $('submitBtn');
+    unlockVoice();
+    if (document.activeElement) document.activeElement.blur();
+    setBusy(btn, true);
+    subId = subId || (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+
+    post({ action: 'balance', name: name, mobile: '+91' + mobileDigits, count: count, id: subId, website: $('website').value })
+      .then(function (res) {
+        if (!res || !res.ok) throw { userMsg: (res && res.error) || 'Could not save. Please try again.' };
+        booking = { bookingId: res.bookingId, total: res.total, people: res.people, t: Date.now(), paid: false };
+        store(booking);
+        showPay(formCard);
+      })
+      .catch(function (err) {
+        console.error(err);
+        toast((err && err.userMsg) || 'Could not save. Please try again.');
+        shake(formCard);
+      })
+      .then(function () { setBusy(btn, false); });
+  });
+
+  /* ---------------- Step 2: pay ---------------- */
+
+  var voice = $('voice'), voiceBox = $('voiceBox'), voiceUnlocked = false;
+
+  // Called inside the Register tap, so phones allow the voice to start later on its own.
+  function unlockVoice() {
+    if (voiceUnlocked || !voice) return;
+    voiceUnlocked = true;
+    try {
+      voice.muted = true;
+      var pr = voice.play();
+      var reset = function () { voice.pause(); voice.currentTime = 0; voice.muted = false; };
+      if (pr && pr.then) pr.then(reset, function () { voice.muted = false; }); else reset();
+    } catch (e) { voice.muted = false; }
+  }
+  function playVoice() {
+    if (!voice) return;
+    try {
+      voice.muted = false;
+      voice.currentTime = 0;
+      var pr = voice.play();
+      if (pr && pr.catch) pr.catch(function () { voiceBox.classList.add('nudge'); });
+    } catch (e) { voiceBox.classList.add('nudge'); }
+  }
+  function voiceState() {
+    var on = !voice.paused && !voice.ended;
+    voiceBox.classList.toggle('playing', on);
+    if (on) voiceBox.classList.remove('nudge');
+    $('voiceBtn').setAttribute('aria-label', on ? 'Pause voice instructions' : 'Play voice instructions');
+    $('voiceLabel').textContent = on ? 'Playing: how to pay' : (voice.ended ? 'Tap to listen again' : 'Listen: how to pay');
+  }
+  ['play', 'playing', 'pause', 'ended'].forEach(function (ev) { voice.addEventListener(ev, voiceState); });
+  voice.addEventListener('timeupdate', function () {
+    if (voice.duration) $('voiceProgress').style.width = (100 * voice.currentTime / voice.duration) + '%';
+  });
+  voice.addEventListener('error', function () { voiceBox.hidden = true; });
+  $('voiceBtn').addEventListener('click', function () {
+    if (voice.paused) { if (voice.ended) voice.currentTime = 0; voice.play().catch(function () {}); }
+    else voice.pause();
+  });
+
+  function showPay(from) {
+    var b = booking;
+    $('payAmount').textContent = rupees(b.total);
+    $('payBooking').textContent = b.bookingId;
+    $('voiceProgress').style.width = '0%';
+    $('waHelp').href = 'https://wa.me/919384609073?text=' + encodeURIComponent('Hi, I need help with my Carol Round T-shirt balance payment. ID ' + b.bookingId + ', amount ' + rupees(b.total) + '.');
+    renderQR('upi://pay?pa=' + CONFIG.UPI_ID + '&pn=' + encodeURIComponent(CONFIG.PAYEE) + '&cu=INR');
+    showCard(from, payCard, playVoice);
+  }
+
+  var qrLoading = null;
+  function renderQR(text) {
+    var img = $('qrImg');
+    var draw = function () {
+      try {
+        var qr = window.qrcode(0, 'M');
+        qr.addData(text);
+        qr.make();
+        img.src = qr.createDataURL(8, 2);
+      } catch (e) { console.error(e); }
+    };
+    if (window.qrcode) return draw();
+    if (!qrLoading) {
+      qrLoading = new Promise(function (resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+        s.onload = resolve; s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+    qrLoading.then(draw, function () { toast('Could not load the QR code. Check your internet.'); });
+  }
+
+  // Download a clean PNG: QR + name + amount + booking ID, ready to pick in Google Pay's scanner.
+  $('saveQr').addEventListener('click', function () {
+    var img = $('qrImg');
+    if (!img.src || !img.naturalWidth) { toast('QR code is still loading. Try again.'); return; }
+    var q = 640, pad = 60, W = q + pad * 2, H = q + pad * 2 + 150;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var g = c.getContext('2d');
+    g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H);
+    g.imageSmoothingEnabled = false;
+    g.drawImage(img, pad, pad, q, q);
+    g.fillStyle = '#15162e'; g.textAlign = 'center';
+    g.font = '700 40px -apple-system, Roboto, Arial, sans-serif';
+    g.fillText('Pay ' + rupees(booking.total) + ' to TAMILILAKIYA', W / 2, q + pad + 62);
+    g.fillStyle = '#5f6283';
+    g.font = '500 30px -apple-system, Roboto, Arial, sans-serif';
+    g.fillText('T-shirt balance  |  ID ' + booking.bookingId, W / 2, q + pad + 112);
+    var name = 'tshirt-balance-' + booking.bookingId + '.png';
+    wentToPay = true;
+    c.toBlob(function (blob) {
+      var file = blob && window.File ? new File([blob], name, { type: 'image/png' }) : null;
+      if (isIOS && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).catch(function () {});
+        return;
+      }
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      toast('QR code downloaded. Open Google Pay and scan it from your gallery.');
+    }, 'image/png');
+  });
+
+  // Back from Google Pay: point at "I have paid".
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && wentToPay && !payCard.hidden) {
+      var btn = $('paidBtn');
+      btn.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      btn.classList.remove('nudge'); void btn.offsetWidth; btn.classList.add('nudge');
+    }
+  });
+
+  $('paidBtn').addEventListener('click', function () {
+    if (busy || !booking) return;
+    var btn = $('paidBtn');
+    setBusy(btn, true);
+    post({ action: 'balancePaid', bookingId: booking.bookingId })
+      .then(function (res) {
+        if (!res || !res.ok) throw { userMsg: (res && res.error) || 'Could not save. Please try again.' };
+        booking.paid = true;
+        store(null);
+        try { voice.pause(); } catch (e) {}
+        showDone(payCard);
+      })
+      .catch(function (err) {
+        console.error(err);
+        toast((err && err.userMsg) || 'Could not save. Please try again.');
+        shake(payCard);
+      })
+      .then(function () { setBusy(btn, false); });
+  });
+
+  /* ---------------- Step 3: done ---------------- */
+
+  function showDone(from) {
+    $('doneName').textContent = booking.people[0].name.split(' ')[0];
+    $('doneBooking').textContent = booking.bookingId;
+    fillNames($('doneNames'), booking.people);
+    if (canVibrate()) navigator.vibrate([12, 40, 18]);
+    showCard(from, doneCard, confetti);
+  }
+
+  function startOver(from) {
+    try { voice.pause(); } catch (e) {}
+    store(null);
+    booking = null; subId = null; wentToPay = false;
+    form.reset();
+    count = 1;
+    refresh();
+    showCard(from, formCard);
+  }
+  $('againBtn').addEventListener('click', function () { startOver(doneCard); });
+  $('newFromPay').addEventListener('click', function () { startOver(payCard); });
+
+  function confetti() {
+    if (reduceMotion) return;
+    var c = $('confetti'), ctx = c.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = innerWidth, H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var colors = ['#4f46e5', '#7c3aed', '#06b6d4', '#10b981', '#f59e0b', '#ec4899', '#ef4444'];
+    var cx = W / 2, cy = Math.min(H * 0.36, doneCard.getBoundingClientRect().top + 70);
+    var parts = [];
+    for (var i = 0; i < 140; i++) {
+      var a = Math.random() * Math.PI * 2, v = 3 + Math.random() * 8;
+      parts.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 5, w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.35, c: colors[i % colors.length] });
+    }
+    var start = performance.now(), DUR = 2300;
+    (function frame(now) {
+      var t = now - start;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = Math.max(0, 1 - t / DUR);
+      for (var j = 0; j < parts.length; j++) {
+        var p = parts[j];
+        p.vy += 0.2; p.vx *= 0.985; p.vy *= 0.985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 1);
+        ctx.restore();
+      }
+      if (t < DUR) requestAnimationFrame(frame); else ctx.clearRect(0, 0, W, H);
+    })(start);
+  }
+
+  /* ---------------- Start ---------------- */
+
+  refresh();
+  // Came back after switching to the UPI app and the page reloaded: resume payment.
+  var saved = loadStored();
+  if (saved && !saved.paid && saved.bookingId && Date.now() - saved.t < 24 * 3600 * 1000) {
+    booking = saved;
+    showPay(null);
+  }
+})();
 </script>
 </body>
 </html>
